@@ -45,7 +45,8 @@ assets/                 favicon.
 | Nav group | Section (`id`) | Data | What it shows |
 |---|---|---|---|
 | Overview | `hero` | `site.js` | Title, interactive isometric stack (`site.stack`, our layer in blue), headline stats |
-| | `about` | `areas.js` | The 7 ownership areas |
+| | `about` | `areas.js` | The ownership areas, grouped by team (Pewter: architecture, Monarch: engineering system) |
+| | `why` | `why.js` | Why a platform: each problem and its architectural answer, then the "boring architecture" direction |
 | | `metrics` | `metrics.js` | Animated impact metrics and pills |
 | What we enable | `modules` | `modules.js` | Module catalog with filters, like RHOAI's model catalog |
 | | `integrations` | `integrations.js` | Third-party integrations (Perses, MLflow) |

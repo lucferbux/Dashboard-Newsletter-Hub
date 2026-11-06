@@ -16,6 +16,7 @@ Shared conventions
 ```js
 export default {
   team: 'Dashboard Platform Team', short: 'Pewter',
+  teams?: [{ id, name, focus, description }],       // the platform teams; areas.js groups by these ids
   hero: { eyebrow, title, highlight /* word inside title to accent */, subtitle, ctas: [{ label, href, variant: 'primary'|'secondary', icon? }] },
   stack: [{ id, name, text, ours?: true }],          // hero isometric stack, bottom → top; `ours` = blue layer
   stats: [{ value: '7', label: 'Ownership areas' }],
@@ -25,8 +26,15 @@ export default {
 };
 ```
 
-## areas.js — what the team owns (About)
-`[{ id, title, icon, summary, points?: [string], jira?: [], href? }]`
+## areas.js — what the teams own (About)
+`[{ id, team?: /* id from site.teams */, title, icon, summary, points?: [string], jira?: [], href? }]`
+The About section renders one group per `site.teams` entry, three tiles per row.
+
+## why.js — Why a platform (problem → answer, then direction)
+```js
+{ intro, items: [{ icon, problem, answer, description }],
+  direction?: { eyebrow, title, description, evidence: [{ icon, title, description }], cta?: { label, href } } }
+```
 
 ## metrics.js — Our impact
 `{ cards: [{ value: number, suffix?: '+'|'%', label, description, icon, tone? }], pills: [{ value, label }] }`

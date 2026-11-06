@@ -24,7 +24,7 @@ export default [
       { date: '2025 Q3', title: 'Model Registry &amp; Model Catalog in RHOAI', tag: 'RHOAI 2.25', description: 'Onboarded Model Registry and Model Catalog as the first modular architecture modules in RHOAI, proving the federated module pattern at scale.' },
       { date: '2025 Q3', title: 'QE Infrastructure', description: 'Deployed the GitHub Actions e2e pipeline, PR cluster infrastructure, nightly AI test analysis, and the Bodies of Water release strategy.' },
       { date: '2025 Q4', title: 'Gen AI Deployment', tag: 'RHOAI 3.0', description: 'First full modular architecture module deployed to production with complete BFF implementation.' },
-      { date: '2026 Q1', title: 'MaaS (Models as a Service)', tag: 'RHOAI 3.3', description: 'Delivered the MaaS module with API-based access to AI models through standardized endpoints, with built-in rate limiting and governance. Foundation for the MaaS Consumer Portal distribution.' },
+      { date: '2026 Q1', title: 'MaaS (Models as a Service)', tag: 'RHOAI 3.3', description: 'Delivered the MaaS module with API-based access to AI models through standardized endpoints, with built-in rate limiting and governance. Foundation for the MaaS Portal, whose code later became the AI Grid tenant UI.' },
       { date: '2026 Q1', title: 'Perses Integration', tag: 'RHOAI 3.4 EA1', description: 'Observability dashboards integrated via proxy service architecture for real-time ML workload monitoring.' },
       { date: '2026 Q1', title: 'MLflow Integration', tag: 'RHOAI 3.4 EA1', description: 'Integrated MLflow via iframe embedding with a brand new BFF SDK, enabling experiment tracking and ML lifecycle management within RHOAI Dashboard.' },
       { date: '2026 Q1', title: 'Golang BFF SDK', description: 'New SDK for Golang enabling streamlined Backend for Frontend development across all modules.' },
@@ -38,7 +38,7 @@ export default [
     summary: 'Four new federated modules ship to production, and AI-assisted development becomes standard across the team.',
     milestones: [
       { date: 'May 2026', status: 'delivered', title: 'RHOAI 3.4 GA Release', tag: 'RHOAI 3.4 GA', description: 'Shipped four new federated modules to production: AutoML, AutoRAG, Eval-Hub, and MLflow BFF. All fully integrated with the modular architecture and Go BFF backends.' },
-      { date: '2026 Q1-Q2', status: 'delivered', title: 'AI Process &amp; Tooling', description: 'Standardized AI-assisted development across the team: AI PR Reviews (Christian Vogt), AI Triage automation, Ambient Code Platform adoption, CLAUDE.md files and structured SDLC workflows across 25 packages.', jira: ['RHOAIENG-50135'] },
+      { date: '2026 Q1-Q2', status: 'delivered', title: 'AI Process &amp; Tooling', description: 'Standardized AI-assisted development across the team: AI PR reviews, AI triage automation, Ambient Code Platform adoption, CLAUDE.md files and structured SDLC workflows across 25 packages.', jira: ['RHOAIENG-50135'] },
     ],
   },
   {
@@ -48,10 +48,8 @@ export default [
     summary: 'The Dashboard gains its own standalone operator, every module backend moves to an independent pod, and quality gates land — the biggest architectural shift yet.',
     milestones: [
       { date: '2026 Q2', status: 'delivered', title: 'Main BFF Architecture (Stage 0)', description: 'Collaborating with <strong>partner teams</strong> to establish Stage 0 of the Main BFF — a unified backend-for-frontend layer for the host dashboard. Lays the foundation for migrating host-level API calls from the frontend to a centralized Go BFF.' },
-      // TODO verify: dated July 2026, but 3.5 GA is 25 Aug 2026; overlaps with the August milestone below.
-      { date: 'July 2026', status: 'delivered', title: 'Dashboard Module Controller &amp; Independent Pod Deployments', tag: 'RHOAI 3.5 GA', description: 'The Dashboard now runs its own standalone Kubernetes operator and every module backend deploys as an independent pod. Full lifecycle ownership, fault isolation, and per-module scaling — the biggest architectural shift since the project started.', jira: ['RHOAIENG-60566', 'RHOAIENG-38191'] },
-      { date: '2026 Q2', status: 'delivered', title: 'Quality Gates &amp; Auto Dependencies', description: 'Automated quality checks as build gates for all modular architecture modules (Anthony Coughlin), and automated dependency update pipelines to reduce maintenance burden (Jenny Montrose).', jira: ['RHOAIENG-48869'] },
-      { date: 'August 2026', status: 'delivered', title: 'Dashboard Operator &amp; Independent Pods', tag: 'RHOAI 3.5 GA', description: 'Shipped the standalone Kubernetes operator and independent pod deployments for all module backends. Full lifecycle ownership, fault isolation, and per-module scaling. Enables xKS (non-OpenShift Kubernetes) distribution support.' },
+      { date: '2026 Q2', status: 'delivered', title: 'Quality Gates &amp; Auto Dependencies', description: 'Automated quality checks as build gates for all modular architecture modules, and automated dependency update pipelines to reduce maintenance burden.', jira: ['RHOAIENG-48869'] },
+      { date: 'August 2026', status: 'delivered', title: 'Dashboard Operator &amp; Independent Pods', tag: 'RHOAI 3.5 GA', description: 'Shipped the standalone Kubernetes operator and independent pod deployments for all module backends — the biggest architectural shift since the project started. Full lifecycle ownership, fault isolation, and per-module scaling. Enables xKS (non-OpenShift Kubernetes) distribution support.', jira: ['RHOAIENG-60566', 'RHOAIENG-38191'] },
     ],
   },
   {
@@ -60,24 +58,36 @@ export default [
     title: 'Platform Team &amp; Roadmap',
     summary: 'A reorg consolidates platform work under the Dashboard Platform Team; the Core BFF promotion pipeline and Dashboard CR migration chart the path to xKS.',
     milestones: [
-      // TODO verify: "Six ownership areas" here vs 7 in the hero and Strategic Value.
-      { date: 'August 2026', title: 'Team Reorg — Platform Team Formation', description: 'Organizational reorg consolidates all platform work under a dedicated team — the Dashboard Platform Team. Six ownership areas formalized: Core BFF, Dashboard Operator, Distributions, Modular Architecture, Manifests, and Onboarding.' },
-      { date: '2026 Q3-Q4', status: 'planned', title: 'Core BFF Promotion Pipeline', description: 'Three-stage sequential initiative: auth simplification → route audit → Fastify deprecation. Unifies the backend on Go and unlocks clusterless development mode re-add.', jira: ['RHOAIENG-83693', 'RHOAIENG-83694', 'RHOAIENG-83695'] },
-      // TODO verify: still "Planned", though operator E2E and the MaaS Portal are marked delivered in 3.6.
-      { date: '2026 Q3-Q4', status: 'planned', title: 'Dashboard CR &amp; Operator Hardening', description: 'Migrate from DSCI/DSC/OLM reads to Dashboard CR as source of truth, enabling xKS portability. Comprehensive E2E testing for the operator. xKS distribution hardening and MaaS Consumer Portal delivery.' },
+      { date: 'August 2026', title: 'Team Reorg — Platform Team Formation', description: 'Organizational reorg consolidates the platform architecture under a dedicated team: Core BFF, Dashboard Operator, Distributions, Modular Architecture, Manifests, and Onboarding. The engineering system (CI and E2E, release sign-off, PR review, dependency automation) completes the platform alongside it.' },
+      { date: 'Planned', status: 'planned', title: 'Core BFF Promotion Pipeline', description: 'Three-stage sequential initiative: auth simplification → route audit → Fastify deprecation. Unifies the backend on Go and unlocks clusterless development mode re-add.', jira: ['RHOAIENG-83693', 'RHOAIENG-83694', 'RHOAIENG-83695'] },
+      { date: 'Planned', status: 'planned', title: 'Dashboard CR as the one config source', description: 'Move from DSCI/DSC/OLM reads to the Dashboard CR as the single source of configuration, retiring the old config resource and enabling xKS portability. The operator E2E testing planned alongside it shipped in 3.6.', jira: ['RHOAIENG-85600'] },
     ],
   },
   {
     id: 'production-hardening',
-    period: 'November 2026 · RHOAI 3.6 GA',
+    period: 'Oct – Dec 2026 · RHOAI 3.6 GA',
     title: 'Production Hardening',
-    badge: 'Latest',
+    badge: 'GA 2 Dec',
     open: true,
-    summary: 'MaaS Portal GA, a fully tested operator, model-serving federation, and NetworkPolicy/TLS compliance harden the platform for scale.',
+    summary: 'An operator E2E gate, least-privilege NetworkPolicies, TLS compliance, MaaS self-service and model-serving federation harden the platform for scale.',
     milestones: [
       { date: 'October 2026', status: 'delivered', title: 'RHOAI 3.6 code freeze', tag: 'RHOAI 3.6', description: 'All 3.6 platform work landed: MaaS Portal self-service, Dashboard Operator E2E, inventory-driven cache, model-serving federation, NetworkPolicies and TLS-Scanner CI, Core BFF xKS readiness. Notebooks 2.0, Data Registry and Data Connect Hub ship as new modules.' },
       { date: 'October 2026', status: 'delivered', title: 'An agent reviews every pull request', tag: 'Engineering system', description: 'Agentic PR review on Fullsend goes live for every <code>odh-dashboard</code> pull request, with the dashboard review skills and CodeRabbit in one comment and a person always deciding. Go dependencies get Dependabot and a govulncheck gate, and CI leaves PSI before its shutdown.', jira: ['RHOAIENG-98886', 'RHOAIENG-80316', 'RHOAIENG-90620'] },
-      { date: 'November 2026', status: 'in-progress', title: 'MaaS Portal GA &amp; Production Hardening', tag: 'RHOAI 3.6 GA · 2 Dec', description: 'MaaS Portal reaches GA as a self-service experience, with a fully tested operator and a hardened, federated platform. 3.7 planning runs in parallel.', jira: ['RHAISTRAT-1545', 'RHOAIENG-83682'] },
+      { date: 'December 2026', status: 'in-progress', title: 'RHOAI 3.6 GA', tag: 'RHOAI 3.6 GA · 2 Dec', description: 'The hardening release ships: the Dashboard Operator E2E gate, operand NetworkPolicies, TLS compliance and MaaS self-service.', jira: ['RHOAIENG-83682', 'RHAISTRAT-1545'] },
+    ],
+  },
+  {
+    id: 'stability-3-7',
+    period: 'Coming in 3.7',
+    title: 'Stability',
+    badge: 'Next',
+    open: true,
+    summary: 'A stability release: xKS reaches Tech Preview, the operator gets more reliable, the Core BFF runs in production through xKS, and the UI moves to PatternFly 6.7.',
+    milestones: [
+      { date: 'Coming in 3.7', status: 'in-progress', title: 'xKS Tech Preview', tag: 'Red Hat AI on any Kubernetes', description: 'The first new distribution: model serving with llm-d, starting on Azure AKS with Entra ID.', jira: ['RHAISTRAT-2252'] },
+      { date: 'Coming in 3.7', status: 'planned', title: 'Operator reliability', description: 'Least privilege, working metrics, exact status and upgrade hygiene for the Dashboard Operator.', jira: ['RHOAIENG-98914'] },
+      { date: 'Coming in 3.7', status: 'in-progress', title: 'Core BFF in production through xKS', description: 'The Go Core BFF is the sole backend of the xKS distribution, its first production use.', jira: ['RHOAIENG-79874'] },
+      { date: 'Coming in 3.7', status: 'planned', title: 'PatternFly 6.7', description: 'The dashboard and its modules move to PatternFly 6.7.' },
     ],
   },
 ];

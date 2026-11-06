@@ -6,7 +6,7 @@ export default {
   id: 'distributions',
   nav: { group: 'How it is built', label: 'Distributions', icon: 'distribute' },
   render() {
-    return html`${sectionHeader({ eyebrow: 'Distributions', title: 'One codebase, several products.', description: dist.intro })}
+    return html`${sectionHeader({ eyebrow: 'Distributions', title: `One codebase, ${['no', 'one', 'two', 'three', 'four', 'five'][dist.rows.length] ?? dist.rows.length} products.`, description: dist.intro })}
       <div class="mo-reveal">${fanout(dist)}</div>
       ${html`<details class="mo-details mo-reveal"><summary>Compare all distributions</summary>
       <div class="mo-table-wrap"><table class="pf-v6-c-table pf-m-grid-md pf-m-compact" role="grid">

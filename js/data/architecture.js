@@ -73,7 +73,7 @@ export default [
   {
     id: 'maas',
     label: 'AI Grid tenant UI',
-    intro: 'The MaaS Portal is a frontend-only odh-dashboard distribution — it bundles only the <code>maas</code> and <code>gen-ai</code> packages — giving Models-as-a-Service consumers (application developers with no OpenShift accounts) self-service access to their granted endpoints and API keys. The Dashboard Operator deploys it via a <code>consumerPortal</code> flag on the existing Dashboard CR — no second CR, no net-new product behavior.',
+    intro: 'AI Grid (Tech Preview) is multi-cluster inference. Its tenant UI grew out of the MaaS Portal we shipped in 3.6: a frontend-only odh-dashboard distribution that bundles only the <code>maas</code> and <code>gen-ai</code> packages, with the Go Core BFF behind it. Tenant users sign in through one shared OIDC issuer and need no Kubernetes identity. The stack below is the MaaS Portal as it shipped, the base the tenant UI builds on.',
     layers: [
       { id: 'consumer', name: 'MaaS Consumer', items: [], note: 'Application developer / external user — no OpenShift account' },
       { id: 'gateway', name: 'data-science-gateway', owner: 'platform', items: [], note: 'Auth-agnostic — inherits BYO-OIDC or OpenShift auth; the portal engineers no auth of its own' },
@@ -120,7 +120,7 @@ export default [
   {
     id: 'xks',
     label: 'xKS',
-    intro: 'xKS is RHOAI/RHAII running on <strong>any non-OpenShift Kubernetes</strong> — GA target Azure AKS with Entra ID (OIDC). It ships as a single-container distribution (<code>model-serving</code> + <code>kserve</code>) in which the Go Core BFF is the sole backend, filling in for the Fastify pass-through that does not exist off OpenShift.',
+    intro: 'xKS is Red Hat AI on <strong>any non-OpenShift Kubernetes</strong> and the first new distribution: model serving with llm-d, Tech Preview, starting on Azure AKS with Entra ID (OIDC). MaaS on xKS is planned for AKS, EKS and CoreWeave. It ships as a single-container distribution (<code>model-serving</code> + <code>kserve</code>) in which the Go Core BFF is the sole backend, filling in for the Fastify pass-through that does not exist off OpenShift.',
     layers: [
       { id: 'user', name: 'User', items: [], note: 'Signs in against the customer identity provider' },
       { id: 'auth', name: 'kube-auth-proxy', owner: 'platform', items: [], note: 'OIDC → Azure Entra ID' },

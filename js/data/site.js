@@ -1,14 +1,20 @@
 export default {
   team: 'Dashboard Platform Team',
   short: 'Pewter',
+  // The two teams that make up the platform. areas.js tags each area with one of these ids.
+  teams: [
+    { id: 'pewter', name: 'Pewter', focus: 'Architecture', description: 'The modular frontend, the Dashboard Operator, the Go Core BFF, distributions, manifests and onboarding.' },
+    { id: 'monarch', name: 'Monarch', focus: 'Engineering system', description: 'CI and E2E, release sign-off, agentic PR review, dependency and CVE automation, and the monorepo toolchain.' },
+  ],
   description: 'Dashboard Platform Team - Building the Foundation for Red Hat OpenShift AI',
   hero: {
-    eyebrow: 'Dashboard Platform · Red Hat OpenShift AI',
-    title: 'The platform behind the RHOAI dashboard.',
+    eyebrow: 'Dashboard Platform · Red Hat AI',
+    title: 'One platform behind three Red Hat AI products.',
     highlight: 'platform',
-    subtitle: 'We own the architecture, runtime and tooling the RHOAI dashboard is built on: the modular architecture, the Dashboard Operator, the Core BFF, distributions, manifests and onboarding. More than ten teams ship their features on it.',
+    subtitle: 'Two teams own the foundation every dashboard team builds on. <strong>Pewter</strong> builds the architecture: the modular frontend, the Dashboard Operator, the Go Core BFF, distributions, manifests and onboarding. <strong>Monarch</strong> runs the engineering system: CI and E2E, release sign-off, agentic PR review, dependency and CVE automation and the monorepo toolchain.',
     ctas: [
-      { label: 'What we shipped in 3.6', href: '#releases', variant: 'primary' },
+      { label: 'Why a platform', href: '#why', variant: 'primary' },
+      { label: 'What lands in 3.6', href: '#releases', variant: 'secondary' },
       { label: 'View on GitHub', href: 'https://github.com/opendatahub-io/odh-dashboard', variant: 'secondary', icon: 'github' },
     ],
   },
@@ -17,18 +23,19 @@ export default {
     { id: 'openshift', name: 'OpenShift', text: 'The substrate. Operators install through OLM, traffic flows through the Gateway API, and OAuth or OIDC plus RBAC decide who can do what.' },
     { id: 'platform', name: 'RHOAI platform', text: 'The RHOAI operator reconciles every component from the DataScienceCluster, and one platform gateway authenticates every request.' },
     { id: 'components', name: 'Components', text: 'Serving, Models-as-a-Service, model registry, pipelines, workbenches, evaluation and training, each owned by its feature team.' },
-    { id: 'dashboard', name: 'Dashboard platform', ours: true, text: 'Our layer. The modular host that loads every team\'s module at runtime, the Go BFFs behind them and the operator that deploys them, so more than ten teams ship into one console.' },
-    { id: 'distributions', name: 'Distributions', text: 'The same code behind three products: Red Hat OpenShift AI, Red Hat AI on any Kubernetes (xKS) and AI Grid.' },
+    { id: 'dashboard', name: 'Dashboard platform', ours: true, text: 'Our layer. The modular host that loads every team\'s module at runtime, the Go BFFs behind them, the operator that deploys only the enabled modules, and the engineering system every change ships through. More than ten teams ship into it.' },
+    { id: 'distributions', name: 'Three products', text: 'One codebase, three products: Red Hat OpenShift AI (the full console, with MaaS inside), Red Hat AI on any Kubernetes (xKS, Tech Preview) and AI Grid (Tech Preview). The Go Core BFF is the shared backend behind all three.' },
   ],
   stats: [
-    { value: '8', label: 'Areas we own' },
+    { value: '3', label: 'Products on one codebase' },
     { value: '10+', label: 'Teams building on it' },
     { value: '14', label: 'Feature modules' },
     { value: '100%', label: 'PRs reviewed by an agent' },
   ],
   // Section headings and subtitles as they appear on the page.
   sections: {
-    about: { title: 'What is Dashboard Platform?', subtitle: 'The Platform Engineering team within Red Hat OpenShift AI Dashboard' },
+    about: { title: 'What is Dashboard Platform?', subtitle: 'Two platform teams within the Red Hat AI dashboard: Pewter (architecture) and Monarch (engineering system)' },
+    why: { title: 'Why a platform', subtitle: 'The problems the modular architecture answers, and where it goes next' },
     metrics: { title: 'Our Impact', subtitle: 'Enabling teams to deliver faster' },
     modules: { title: 'Enabling RHOAI Features', subtitle: 'Full modular architecture modules powering core RHOAI capabilities' },
     integrations: { title: 'External Integrations', subtitle: 'Our modular architecture enables seamless third-party integration via proxy patterns' },

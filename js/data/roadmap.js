@@ -7,6 +7,20 @@ export default {
   disclaimer: 'Exploration for RHOAI 3.7 — themes and Jira candidates, not commitments. Items move to the release explorer once they carry a 3.7 Fix Version.',
   themes: [
     {
+      id: 'boring-architecture',
+      title: 'Boring architecture: the next rails',
+      icon: 'route',
+      tone: 'blue',
+      owner: 'pewter',
+      summary: 'Proposed direction, no dates. A new feature or product should find the platform already in place: one place to configure it, one switch to shape it per persona or product, and a backend that runs wherever the product does.',
+      items: [
+        { title: 'One config source: the Dashboard CR, retiring the old config resource', status: 'planned', jira: ['RHOAIENG-85600'] },
+        { title: 'Profiles: named sets of feature flags that switch whole views per persona or product', status: 'exploring' },
+        { title: 'Legacy pages behind feature flags', status: 'exploring' },
+        { title: 'Core BFF running with or without Kubernetes', status: 'exploring' },
+      ],
+    },
+    {
       id: 'operator',
       title: 'Dashboard Operator, enterprise-grade',
       icon: 'operator',
@@ -40,11 +54,11 @@ export default {
     },
     {
       id: 'ai-grid',
-      title: 'MaaS Portal as the AI Grid tenant UI',
+      title: 'AI Grid tenant UI',
       icon: 'regions',
       tone: 'teal',
       owner: 'shared',
-      summary: 'AI Grid turns a fleet of GPU clusters into one governed, multi-tenant inference platform. Its tenant experience builds on the MaaS Consumer Portal we shipped in 3.6: cross-cluster model discovery, API keys and usage — for users who sign in with SSO and never touch Kubernetes.',
+      summary: 'AI Grid turns a fleet of GPU clusters into one governed, multi-tenant inference platform. Its tenant UI grew out of the MaaS Portal code we shipped in 3.6: cross-cluster model discovery, API keys and usage, for tenant users who sign in through one shared OIDC issuer with no Kubernetes identity.',
       jira: ['RHAISTRAT-2875'],
       items: [
         { title: 'Tenant user UI: multi-cluster model discovery, API keys, usage', status: 'in-progress', jira: ['RHAISTRAT-2881'] },
@@ -56,11 +70,11 @@ export default {
     },
     {
       id: 'xks',
-      title: 'RHAII on any Kubernetes (xKS)',
+      title: 'Red Hat AI on any Kubernetes (xKS)',
       icon: 'kubernetes-service',
       tone: 'orange',
       owner: 'pewter',
-      summary: 'Productize the model-deployment UI and the MaaS portal on non-OpenShift Kubernetes: Helm install, operator-managed operands, a production-ready Core BFF and its own image delivery.',
+      summary: 'The first new distribution: model serving with llm-d on non-OpenShift Kubernetes, Tech Preview on Azure AKS with Entra ID first. Helm install, operator-managed operands, a production-ready Core BFF and its own image delivery.',
       jira: ['RHAISTRAT-2252', 'RHAISTRAT-1723'],
       items: [
         { title: 'Dashboard-operator xKS operand enablement', status: 'in-progress', jira: ['RHOAIENG-96147'] },
@@ -68,7 +82,7 @@ export default {
         { title: 'Compose model-serving hub and llmd-serving spoke', status: 'in-progress', jira: ['RHOAIENG-96067', 'RHOAIENG-96072'] },
         { title: 'Core BFF production readiness on xKS', status: 'planned', jira: ['RHOAIENG-79874'] },
         { title: 'RHAII xKS image and Konflux delivery', status: 'planned', jira: ['RHOAIENG-96219'] },
-        { title: 'MaaS Consumer Self-Service Portal for xKS', status: 'exploring', jira: ['RHAISTRAT-1723'] },
+        { title: 'MaaS on xKS: AKS, EKS and CoreWeave', status: 'planned', jira: ['RHAISTRAT-1723'] },
       ],
     },
     {
@@ -83,7 +97,7 @@ export default {
         { title: 'Implementation defined (spike done)', status: 'delivered', jira: ['RHOAIENG-95235'] },
         { title: 'Migrate RHOAI product areas', status: 'planned', jira: ['RHOAIENG-95810'] },
         { title: 'RHAII/xKS parity and namespace fallback', status: 'planned', jira: ['RHOAIENG-95809'] },
-        { title: 'Integrate with the MaaS Consumer Portal', status: 'planned', jira: ['RHOAIENG-95811'] },
+        { title: 'Integrate with the MaaS self-service UI', status: 'planned', jira: ['RHOAIENG-95811'] },
         { title: 'Complete migration and release hardening', status: 'planned', jira: ['RHOAIENG-95812'] },
       ],
     },

@@ -1,10 +1,17 @@
 export default [
   {
     key: 'RHAISTRAT-2252',
-    title: 'xKS Model Deployment UI',
+    title: 'Red Hat AI on any Kubernetes (xKS)',
     status: 'in-progress',
     area: 'distributions',
-    description: 'Productize the RHAII Model Deployment UI for non-OpenShift Kubernetes distributions.',
+    description: 'The first new distribution: model serving with llm-d on non-OpenShift Kubernetes, Tech Preview, starting on Azure AKS with Entra ID. MaaS on xKS is planned for AKS, EKS and CoreWeave.',
+  },
+  {
+    key: 'RHAISTRAT-2875',
+    title: 'AI Grid tenant UI',
+    status: 'in-progress',
+    area: 'distributions',
+    description: 'Multi-cluster inference, Tech Preview. The tenant UI grew out of the MaaS Portal; tenant users sign in through one shared OIDC issuer with no Kubernetes identity, and the Core BFF is its backend.',
   },
   {
     key: 'RHAISTRAT-1545',
@@ -12,7 +19,7 @@ export default [
     status: 'delivered',
     release: '3.6',
     area: 'distributions',
-    description: 'Self-service endpoint access, API key management, and usage visibility for Models as a Service — shipped GA-ready in 3.6 with path-based routing, an observability dashboard, and governance views.',
+    description: 'Self-service endpoint access, API key management, and usage visibility for Models as a Service — shipped GA-ready in 3.6 with path-based routing, an observability dashboard, and governance views. It now serves as the AI Grid tenant UI.',
   },
   {
     key: 'RHOAIENG-79873',
@@ -56,6 +63,6 @@ export default [
     title: 'Dashboard CR Migration',
     status: 'planned',
     area: 'operator',
-    description: 'Migrate from DSCI/DSC/OLM reads to Dashboard CR as source of truth — unlocking xKS portability.',
+    description: 'One config source: migrate from DSCI/DSC/OLM reads to the Dashboard CR and retire the old config resource — unlocking xKS portability.',
   },
 ];
