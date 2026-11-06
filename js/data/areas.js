@@ -35,7 +35,7 @@ export default [
     id: 'core-bff',
     title: 'Core BFF',
     icon: 'server-stack',
-    summary: 'The Go backend for every distribution — auth, config, status and proxies. It is already the backend of the RHAII/xKS and MaaS Portal distributions; in RHOAI it runs as a side container today and is being promoted to the main backend as Fastify is deprecated.',
+    summary: 'The Go backend for every distribution — auth, config, status and proxies. It is already the backend of RHAII/xKS and of the AI Grid tenant UI; in RHOAI it runs as a side container today and is being promoted to the main backend as Fastify is deprecated.',
     jira: ['RHOAIENG-60028', 'RHOAIENG-83695'],
   },
   {

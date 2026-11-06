@@ -18,7 +18,7 @@ export default {
     { id: 'platform', name: 'RHOAI platform', text: 'The RHOAI operator reconciles every component from the DataScienceCluster, and one platform gateway authenticates every request.' },
     { id: 'components', name: 'Components', text: 'Serving, Models-as-a-Service, model registry, pipelines, workbenches, evaluation and training, each owned by its feature team.' },
     { id: 'dashboard', name: 'Dashboard platform', ours: true, text: 'Our layer. The modular host that loads every team\'s module at runtime, the Go BFFs behind them and the operator that deploys them, so more than ten teams ship into one console.' },
-    { id: 'distributions', name: 'Distributions', text: 'The same code, packaged three ways: the full RHOAI dashboard, the MaaS Portal and RHAII on any Kubernetes.' },
+    { id: 'distributions', name: 'Distributions', text: 'The same code behind three products: Red Hat OpenShift AI, Red Hat AI on any Kubernetes (xKS) and AI Grid.' },
   ],
   stats: [
     { value: '8', label: 'Areas we own' },
@@ -33,7 +33,7 @@ export default {
     modules: { title: 'Enabling RHOAI Features', subtitle: 'Full modular architecture modules powering core RHOAI capabilities' },
     integrations: { title: 'External Integrations', subtitle: 'Our modular architecture enables seamless third-party integration via proxy patterns' },
     kubeflow: { title: 'Kubeflow — Same Platform, Open Source', subtitle: 'The same features as RHOAI, with a Material UI theme for bare Kubernetes. We support module teams contributing upstream and champion PatternFly themed as MUI.' },
-    architecture: { title: 'Architecture Overview', subtitle: 'One platform, three surfaces — RHOAI/ODH, the MaaS Portal, and xKS' },
+    architecture: { title: 'Architecture Overview', subtitle: 'One platform, three products — OpenShift AI, xKS and AI Grid' },
     timeline: { title: 'Our Journey', subtitle: 'Key milestones in building the modular platform — grouped by era, tap a phase to expand' },
     initiatives: { title: 'Current Initiatives', subtitle: 'What we\'re working on now' },
     value: { title: 'Strategic Value', subtitle: 'Why our platform matters — going deeper on OpenShift, and reaching beyond it' },

@@ -12,7 +12,7 @@ export default [
     label: 'ODH / RHOAI',
     intro: 'RHOAI is a productized, operator-managed AI/ML platform layered on OpenShift and built from the upstream Open Data Hub (ODH) distribution — one codebase and one operator, shipped as overlays rather than forks. The Dashboard is the unifying console that spans every layer of the stack.',
     layers: [
-      { id: 'distributions', name: 'Distributions &amp; Future', items: ['xKS', 'MaaS Portal', 'Gateway Sharding', 'BYO-OIDC'] },
+      { id: 'distributions', name: 'Distributions &amp; Future', items: ['xKS', 'AI Grid', 'Gateway Sharding', 'BYO-OIDC'] },
       { id: 'dashboard', name: 'Dashboard Platform', owner: 'pewter', items: ['Module Federation host', 'per-module Go BFFs', 'Core BFF', 'Dashboard Operator', 'manifests'] },
       { id: 'components', name: 'Components', owner: 'components', items: ['KServe / model serving', 'AI Gateway + MaaS', 'Gen AI', 'Model Registry', 'Pipelines', 'Workbenches', 'TrustyAI'] },
       { id: 'platform', name: 'RHOAI Platform', owner: 'platform', items: ['opendatahub-operator / rhods-operator', 'DataScienceCluster (DSC / DSCI)', 'platform networking &amp; auth'] },
@@ -72,7 +72,7 @@ export default [
   },
   {
     id: 'maas',
-    label: 'MaaS Portal',
+    label: 'AI Grid tenant UI',
     intro: 'The MaaS Portal is a frontend-only odh-dashboard distribution — it bundles only the <code>maas</code> and <code>gen-ai</code> packages — giving Models-as-a-Service consumers (application developers with no OpenShift accounts) self-service access to their granted endpoints and API keys. The Dashboard Operator deploys it via a <code>consumerPortal</code> flag on the existing Dashboard CR — no second CR, no net-new product behavior.',
     layers: [
       { id: 'consumer', name: 'MaaS Consumer', items: [], note: 'Application developer / external user — no OpenShift account' },

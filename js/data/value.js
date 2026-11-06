@@ -33,7 +33,7 @@ export default [
     description: 'The same reliable, secure experience wherever RHOAI runs.',
     points: [
       'Same platform experience across OpenShift and any Kubernetes (xKS)',
-      'Self-service Models-as-a-Service via the MaaS Portal',
+      'Self-service Models-as-a-Service, now the tenant experience of AI Grid',
       'Reliability with per-module fault isolation',
       'Built-in observability via Perses dashboards',
       'Secure by default — least-privilege NetworkPolicies and TLS',
