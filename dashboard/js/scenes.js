@@ -110,3 +110,17 @@ export async function xksDeploy(win, live) {
   await sleep(2400);
   if (live()) await go(win, { current: 'deployments', body: S.xksDeployments(S.xksNewRow(true)), instant: true });
 }
+
+/** xKS: the model just deployed, offered through Models-as-a-Service — create a key, get the base URL. */
+export async function xksMaas(win, live) {
+  await go(win, { current: 'apikeys', body: S.apiKeys() });
+  await sleep(reduced() ? 0 : 1000);
+  await press($('[data-create-key]', win), live);
+  if (!live()) return;
+  $('[data-keys-table] tbody', win)?.insertAdjacentHTML('afterbegin', S.keyRow());
+  await sleep(500);
+  const main = $('.pf-v6-c-page__main-container', win); main.style.position = 'relative';
+  if (live()) main.insertAdjacentHTML('beforeend', S.saveKeyModal('https://maas.ai.aks.example.com/v1'));
+  await sleep(2600);
+  $('.pf-v6-c-backdrop', win)?.remove();
+}

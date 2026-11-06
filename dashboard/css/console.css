@@ -10,12 +10,13 @@
 .console__url svg { width: 10px; height: 10px; }
 
 /* the scaled console */
-.console__page.pf-v6-c-page { --z: .74; --h: 560px; zoom: var(--z); height: calc(var(--h) / var(--z)); min-height: 0; overflow: hidden; background: var(--pf-t--global--background--color--secondary--default, #f2f2f2); }
+.console__page.pf-v6-c-page { --z-max: .74; --z: var(--z-max); --h: 560px; zoom: var(--z); height: calc(var(--h) / var(--z)); min-height: 0; overflow: hidden; background: var(--pf-t--global--background--color--secondary--default, #f2f2f2); }
 .console--tall .console__page.pf-v6-c-page { --h: 640px; }
 .console--short .console__page.pf-v6-c-page { --h: 470px; }
 .console__page .pf-v6-c-masthead { --pf-v6-c-masthead--PaddingBlockStart: 12px; --pf-v6-c-masthead--PaddingBlockEnd: 12px; }
 .console__page .pf-v6-c-masthead__logo img { height: 36px; display: block; }
 .console__page .pf-v6-c-page__sidebar { overflow: hidden; }
+.console__page.pf-v6-c-page { --pf-v6-c-page__sidebar--Width: 15.5rem; --pf-v6-c-page__sidebar--xl--Width: 15.5rem; }
 .console__page .pf-v6-c-nav__link svg.nav-ic { width: 14px; height: 14px; color: var(--pf-t--global--icon--color--subtle); flex: none; }
 .console__page .nav-row { display: flex; align-items: center; gap: 8px; width: 100%; }
 .console__page .pf-v6-c-nav__link { transition: background-color .35s var(--ease), color .35s; }
@@ -110,6 +111,22 @@
 .cursor.is-click::after { content: ''; position: absolute; left: -9px; top: -9px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #0066cc; animation: ping .5s ease-out; }
 @keyframes ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
+/* The console is a desktop screenshot: between 960px and PatternFly's xl breakpoint keep its desktop layout (sidebar
+   beside the content, not overlaid), as PatternFly does from 75rem up. */
+@media (min-width: 960.02px) and (max-width: 74.98rem) {
+  .console__page.pf-v6-c-page {
+    --pf-v6-c-page__sidebar--TranslateX: var(--pf-v6-c-page__sidebar--xl--TranslateX);
+    --pf-v6-c-page__sidebar--Opacity: var(--pf-v6-c-page__sidebar--xl--Opacity);
+    --pf-v6-c-page__sidebar--BorderInlineEndWidth: 0;
+    --pf-v6-c-page__sidebar--BackgroundColor: var(--pf-v6-c-page__sidebar--xl--BackgroundColor);
+    --pf-v6-c-page__sidebar--BackdropFilter: var(--pf-v6-c-page__sidebar--xl--BackdropFilter);
+    grid-template-areas: "header header" "sidebar main";
+    grid-template-columns: var(--pf-v6-c-page__sidebar--Width) 1fr;
+  }
+  .console__page .pf-v6-c-page__sidebar:not(.pf-m-collapsed) + .pf-v6-c-page__main-container { --pf-v6-c-page__main-container--MarginInlineStart: 0; }
+  .console__page .pf-v6-c-page__sidebar.pf-m-expanded { --pf-v6-c-page__sidebar--BoxShadow: none; }
+}
+
 /* Below 960px the zoom comes from fitConsoles() (js/console.js); only the frame height and the sidebar change here. */
 @media (max-width: 960px) {
   .console__page .pf-v6-c-page__sidebar { display: none; }
@@ -131,4 +148,4 @@
 .wiz-step.is-current .wiz-step__n { background: #0066cc; color: #fff; }
 .wiz-step.is-done { color: var(--pf-t--global--text--color--regular); }
 .wiz-step.is-done .wiz-step__n { color: #3d7317; }
-#journey-console .console__page.pf-v6-c-page, .split .console__page.pf-v6-c-page { --z: .64; }
+#journey-console .console__page.pf-v6-c-page, .split .console__page.pf-v6-c-page { --z-max: .64; }

@@ -106,12 +106,13 @@ export function go(win, { current, body, instant = false }) {
   return new Promise((r) => setTimeout(() => { pane.innerHTML = body; pane.classList.remove('is-swapping'); r(); }, 300));
 }
 
-/* ---------- Phones and tablets ----------
-   PatternFly's responsive rules follow the real viewport, so on a phone the scaled console would stack its masthead and
-   turn tables into cards. Below 960px every console is instead drawn at a fixed layout width (no sidebar) and zoomed to
-   fit its frame, like a screenshot. Desktop keeps the zoom set in console.css. */
+/* ---------- Fitting the console to its frame ----------
+   Every console is laid out at a fixed width and zoomed to fit its frame, like a screenshot, so the sidebar keeps the
+   same share of the window at any page width. Below 960px PatternFly's responsive rules follow the real viewport, so
+   phones and tablets use a narrower layout without the sidebar. On desktop the zoom is capped by console.css (--z-max). */
 const NARROW = matchMedia('(max-width: 960px)');
 const LAYOUT_WIDTH = 780;
+const DESKTOP_LAYOUT = 1180;
 export function fitConsoles(root) {
   let queued = false;
   const fit = () => {
@@ -119,8 +120,9 @@ export function fitConsoles(root) {
     $$('.console', root).forEach((c) => {
       const page = $('.console__page', c);
       if (!page) return;
-      if (NARROW.matches) page.style.setProperty('--z', (c.clientWidth / LAYOUT_WIDTH).toFixed(3));
-      else page.style.removeProperty('--z');
+      if (NARROW.matches) { page.style.setProperty('--z', (c.clientWidth / LAYOUT_WIDTH).toFixed(3)); return; }
+      const max = parseFloat(getComputedStyle(page).getPropertyValue('--z-max')) || .74;
+      page.style.setProperty('--z', Math.min(max, c.clientWidth / DESKTOP_LAYOUT).toFixed(3));
     });
   };
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };

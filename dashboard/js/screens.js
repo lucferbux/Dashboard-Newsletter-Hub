@@ -21,6 +21,7 @@ export const RHOAI_NAV = [
 export const XKS_NAV = [
   { id: 'models', label: 'Models', icon: 'AiHubNav' },
   { id: 'deployments', label: 'Deployments', icon: 'DeployedModel' },
+  { id: 'maas', label: 'Models-as-a-Service', icon: 'ApiKeysAndSubscriptions', items: [{ id: 'apikeys', label: 'API keys' }, { id: 'subscriptions', label: 'Subscriptions' }] },
 ];
 
 /* ---------- AI hub ---------- */

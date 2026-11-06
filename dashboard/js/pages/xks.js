@@ -44,7 +44,7 @@ export default {
 <section class="hero"><div class="wrap center">
   <p class="eyebrow reveal">Red Hat AI on any Kubernetes · xKS ${label('Technology Preview', 'orange')}</p>
   <h1 class="h-hero reveal" style="--i:1">Your cloud's Kubernetes.<br><span class="grad">Our AI console.</span></h1>
-  <p class="lead reveal" style="--i:2" >The same Red Hat AI console, on clouds that don't run OpenShift. The first release brings model serving with llm-d to Azure AKS, with Microsoft Entra ID sign-in — the same deployment experience your OpenShift teams use. No second product to learn, no fork to maintain.</p>
+  <p class="lead reveal" style="--i:2" >The same Red Hat AI console, on clouds that don't run OpenShift. The first release brings model serving with llm-d to Azure AKS, with Microsoft Entra ID sign-in — the same deployment experience your OpenShift teams use. Models-as-a-Service follows in 3.7, and more capabilities after it. No second product to learn, no fork to maintain.</p>
   ${toggleGroup('data-plat-seg', Object.entries(PLATFORMS).map(([k, p]) => [k, p.name, k === 'aks' ? 'RhUiCluster' : 'AiExperience']), 'aks', 'reveal')}
   <div class="reveal" style="--i:4;max-width:900px;margin:44px auto 0" data-plat-window></div>
 </div></section>
@@ -93,7 +93,7 @@ ${productsQuad('xks')}`;
       const p = PLATFORMS[id], prev = last && PLATFORMS[last];
       win.innerHTML = consoleWindow({ ...p.win, body: p.screen() });
       xp?.stop(); xp = Sc.player($('.console', win));
-      if (id === 'aks') xp.play((w, live) => Sc.loop(w, live, [Sc.xksDeploy], 3000));
+      if (id === 'aks') xp.play((w, live) => Sc.loop(w, live, [Sc.xksDeploy, Sc.xksMaas], 3000));
       plumbing.innerHTML = p.rows.map(([k, v], i) => {
         const changed = prev && prev.rows[i][1] !== v;
         return `<div class="card card--2 ${changed ? 'is-changed' : ''}" style="min-height:0;${changed ? 'box-shadow:inset 0 0 0 2px #ee0000' : ''}"><p class="card__k">${k}</p><h3 class="card__title" style="font-size:22px">${v}</h3></div>`;
