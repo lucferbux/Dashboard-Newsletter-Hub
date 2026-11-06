@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; }
 .hero__copy { text-align: center; position: relative; z-index: 2; }
 .hero__visual { margin-top: 48px; position: relative; z-index: 1; }
 .hero .lead { margin-left: auto; margin-right: auto; }
-.cta { display: inline-flex; gap: 22px; margin-top: 30px; font-size: 19px; }
+.cta { display: inline-flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; font-size: 19px; }
 .cta a { display: inline-flex; align-items: center; gap: 6px; }
 .cta a::after { content: '›'; font-size: 22px; line-height: 1; transform: translateY(-1px); }
 .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 11px 22px; background: var(--blue); color: #fff; font: 500 16px var(--text); cursor: pointer; transition: transform .2s var(--ease), background .2s; }
@@ -168,7 +168,7 @@ button { font: inherit; color: inherit; }
 .legend { display: flex; gap: 18px; justify-content: center; margin-top: 18px; color: var(--stage-sub); font-size: 13px; flex-wrap: wrap; }
 
 /* ---------- Product switcher hero (tabs landing) ---------- */
-.quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+.quad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
 .quad__item { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; background: var(--surface); border-radius: 22px; padding: 28px 26px 24px; text-align: left; border: 0; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 0 0 1px rgba(0, 0, 0, .04); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .quad__item:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .3), 0 0 0 1px rgba(0, 0, 0, .04); }
 .quad__item[aria-current='page'] { box-shadow: 0 0 0 2px var(--red), 0 20px 40px -24px rgba(238, 0, 0, .35); }
@@ -176,7 +176,6 @@ button { font: inherit; color: inherit; }
 .quad__tile svg { display: block; }
 .quad__item:hover .quad__tile { transform: scale(1.06) rotate(-3deg); }
 .quad__tile--rhoai { background: linear-gradient(145deg, #ff4d4d, #c30000); --tile-glow: rgba(238, 0, 0, .55); }
-.quad__tile--maas { background: linear-gradient(145deg, #a682ff, #5e40be); --tile-glow: rgba(94, 64, 190, .55); }
 .quad__tile--xks { background: linear-gradient(145deg, #4394e5, #0050a0); --tile-glow: rgba(0, 102, 204, .55); }
 .quad__tile--aigrid { background: linear-gradient(145deg, #37a3a3, #004d4d); --tile-glow: rgba(0, 120, 120, .5); }
 .quad__name { font: 700 21px/1.2 var(--display); letter-spacing: -.015em; margin-top: 22px; color: var(--ink); }
@@ -212,7 +211,7 @@ button { font: inherit; color: inherit; }
   .config { grid-template-columns: 1fr; }
   .bento { grid-template-columns: repeat(2, 1fr); }
   .card--2, .card--3, .card--4, .card--6 { grid-column: span 2; }
-  .quad { grid-template-columns: repeat(2, 1fr); }
+  .quad { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .window__body { grid-template-columns: 1fr; }
@@ -220,7 +219,6 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 640px) {
   .nav__brand span { display: none; }
-  .quad { grid-template-columns: 1fr; }
   .mini-cards { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

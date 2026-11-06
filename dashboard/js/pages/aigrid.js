@@ -1,7 +1,10 @@
-// AI Grid — one front door for inference across sites, clusters and tenants (Technology Preview direction).
+// AI Grid — one front door for inference across sites, clusters and tenants (Technology Preview). The tenant portal is
+// the Models-as-a-Service self-service UI in Grid mode; tenants sign in through one shared OIDC contract and never get
+// a Kubernetes identity ("Two front doors" below).
 import { html, rhIcon, label, curve, travel, $, $$, mountSeg, toggleGroup, sleep, reduced } from '../lib.js';
-import { consoleWindow, pageHeader, table, status } from '../console.js';
+import { consoleWindow, go, pageHeader, table, status } from '../console.js';
 import * as S from '../screens.js';
+import * as Sc from '../scenes.js';
 import { productsQuad, platformSection, mountPlatform } from '../shared.js';
 
 const W = 1040, H = 460;
@@ -36,23 +39,68 @@ function mapSvg() {
 }
 
 const gridLogo = 'assets/red-hat-ai-light.svg';
+const tenantEndpoints = () => html`${pageHeader('AiAssetEndpoints', 'Models endpoints', 'Acme Bank · EU-only plan', '#ffe9e0')}${table(['Model', 'Capabilities', 'Served from', 'Status'], [['<b>granite-3-3-8b-instruct</b>', label('Tool calling', 'blue'), 'Madrid, Frankfurt, Paris', status('ok', 'Ready')], ['<b>llama-3-3-70b</b>', label('Long context', 'blue'), 'Frankfurt, Paris', status('ok', 'Ready')], ['<b>granite-embedding-278m</b>', label('Embeddings', 'blue'), 'Madrid, Paris', status('ok', 'Ready')]])}`;
+
+// The tenant portal plays browse → create a key → usage (the self-service walkthrough, in Grid mode).
+async function tenantBrowse(win) { await go(win, { current: 'endpoints', body: tenantEndpoints() }); }
+async function tenantKey(win, live) {
+  await go(win, { current: 'apikeys', body: S.apiKeys() });
+  await sleep(1000);
+  const b = $('[data-create-key]', win); b?.classList.add('is-pressed'); await sleep(400); b?.classList.remove('is-pressed');
+  if (!live()) return;
+  $('[data-keys-table] tbody', win).insertAdjacentHTML('afterbegin', S.keyRow());
+  await sleep(500);
+  const main = $('.pf-v6-c-page__main-container', win); main.style.position = 'relative';
+  if (live()) main.insertAdjacentHTML('beforeend', S.saveKeyModal('https://ai.grid.example.com/v1'));
+  await sleep(2600);
+  $('.pf-v6-c-backdrop', win)?.remove();
+}
+async function tenantUsage(win) {
+  await go(win, { current: 'observability', body: S.usageDashboard() });
+  await sleep(120);
+  $$('.mbar__fill', win).forEach((f) => { f.style.width = `${f.dataset.w}%`; });
+}
 const PLANES = [
   { k: 'Provider console', icon: 'SettingsNav', t: 'Run the grid.', p: 'Add clusters across sites, create organisations, publish models to them and watch capacity — from one place.',
     win: { url: 'grid.example.com/provider', logo: gridLogo, user: 'grid-admin', current: 'clusters', nav: [{ id: 'clusters', label: 'Clusters', icon: 'RhUiCluster' }, { id: 'orgs', label: 'Organizations', icon: 'Group' }, { id: 'models', label: 'Models', icon: 'AiHubNav' }, { id: 'mon', label: 'Monitoring', icon: 'ObserveAndMonitorNav' }] },
     body: () => html`${pageHeader('RhUiCluster', 'Clusters', 'Inference sites connected to this grid.', '#e0f0ff')}${table(['Cluster', 'Location', 'Accelerators', 'Load', 'Status'], SITES.map((s, i) => [`<b>${s.id}-01</b>`, s.name, s.gpus, `${[46, 45, 61, 38, 53][i]}%`, status('ok', 'Healthy')]))}` },
-  { k: 'Tenant portal', icon: 'Group', t: 'Use the grid.', p: 'Each organisation gets the MaaS Portal in Grid mode: its model endpoints, its keys, its usage. It never sees a cluster.',
+  { k: 'Tenant portal', icon: 'Group', t: 'Use the grid.', p: 'Each organisation gets its own portal, built from the Models-as-a-Service self-service screens: its model endpoints, its keys, its usage. It signs in with the company account and never sees a cluster.',
     win: { url: 'acme.grid.example.com', logo: gridLogo, user: 'dev@acmebank.example', current: 'endpoints', nav: [{ id: 'endpoints', label: 'Models endpoints', icon: 'AiAssetEndpoints' }, { id: 'apikeys', label: 'API keys', icon: 'ApiKeysAndSubscriptions' }, { id: 'observability', label: 'Observability dashboard', icon: 'ObserveAndMonitorNav' }] },
-    body: () => html`${pageHeader('AiAssetEndpoints', 'Models endpoints', 'Acme Bank · EU-only plan', '#ffe9e0')}${table(['Model', 'Capabilities', 'Served from', 'Status'], [['<b>granite-3-3-8b-instruct</b>', label('Tool calling', 'blue'), 'Madrid, Frankfurt, Paris', status('ok', 'Ready')], ['<b>llama-3-3-70b</b>', label('Long context', 'blue'), 'Frankfurt, Paris', status('ok', 'Ready')]])}` },
+    body: tenantEndpoints, id: 'tenant-console' },
   { k: 'Inference sites', icon: 'ModelServer', t: 'Power the grid.', p: 'Each site is an OpenShift AI cluster serving models with llm-d. Add a site and the grid starts routing to it.',
     win: { url: 'rhoai-dashboard.apps.mad.example.com', nav: S.RHOAI_NAV, current: 'models' },
     body: () => S.deployments() },
 ];
 
 const STEPS = [
-  { t: 'One cluster', p: 'Models-as-a-Service turns the models on one OpenShift AI cluster into a governed product.', n: 'MaaS · available' },
+  { t: 'One cluster', p: 'Models-as-a-Service in OpenShift AI turns the models on one cluster into a governed product.', n: 'OpenShift AI · available' },
   { t: 'Many clusters', p: 'AI Grid connects many clusters — on-prem, cloud, edge — behind one front door.', n: 'AI Grid · Technology Preview' },
-  { t: 'Many tenants', p: 'Organisations get isolated portals, keys, usage and monitoring on shared capacity.', n: 'AI Grid · Technology Preview' },
+  { t: 'Many tenants', p: 'Organisations get isolated portals, keys, usage and monitoring on shared capacity. The self-service portal becomes the tenant UI.', n: 'AI Grid · Technology Preview' },
 ];
+
+// Two front doors: people sign in through the grid's one OIDC issuer; apps call models with API keys.
+const DOORS = {
+  person: { name: 'A person signs in', icon: 'User', verdict: 'Signed in as dev@acmebank.example · organisation Acme Bank · no Kubernetes identity created',
+    hops: [['Tenant user', 'Company account'], ['Company IdP', 'Brokered, not copied'], ['Grid sign-in', 'One issuer · org stamped'], ['Gateway', 'Validates the token'], ['Tenant portal', 'Models · keys · usage']] },
+  app: { name: 'An app calls a model', icon: 'ApiKeysAndSubscriptions', verdict: '200 · served from Frankfurt · counted against Acme Bank\'s usage',
+    hops: [['Tenant app', 'API key'], ['Front door', 'One URL, every site'], ['Key check', 'Key → subscription → org'], ['Limits', 'Rate · tokens · tier'], ['Inference site', 'Least-busy GPU']] },
+};
+function doorsSvg() {
+  const W = 1040, H = 300, w = 168, h = 60, n = 5, gap = (W - n * w) / (n - 1);
+  let s = '';
+  Object.entries(DOORS).forEach(([id, d], r) => {
+    const y = 30 + r * 130;
+    s += `<g data-door="${id}">`;
+    d.hops.forEach(([t, sub], i) => {
+      const x = i * (w + gap);
+      if (i) s += `<path class="link" data-door-link d="${curve(x - gap, y + h / 2, x, y + h / 2)}"/>`;
+      s += `<g class="node" data-door-hop><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/><text class="node__t" x="${x + w / 2}" y="${y + 26}" text-anchor="middle">${t}</text><text class="node__s" x="${x + w / 2}" y="${y + 44}" text-anchor="middle">${sub}</text></g>`;
+    });
+    s += '</g>';
+  });
+  s += `<text class="node__s" data-door-verdict x="${W / 2}" y="${H - 12}" text-anchor="middle" style="font-size:14px"></text>`;
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" data-doors>${s}</svg>`;
+}
 
 export default {
   id: 'aigrid', label: 'AI Grid', title: 'AI Grid', icon: 'Global',
@@ -74,25 +122,38 @@ export default {
   <div style="display:grid;gap:56px;margin-top:64px">${PLANES.map((p, i) => html`
     <div class="split ${i % 2 ? 'split--flip' : ''} reveal">
       <div class="split__copy"><span class="quad__icon">${rhIcon(p.icon, { size: 26, color: '#ee0000' })}</span><p class="eyebrow" style="margin-top:18px">${p.k} ${i < 2 ? label('Technology Preview', 'orange') : ''}</p><h3 class="h2">${p.t}</h3><p class="lead" style="font-size:19px">${p.p}</p></div>
-      <div class="split__visual">${consoleWindow({ ...p.win, body: p.body(), cls: 'console--short' })}</div>
+      <div class="split__visual">${consoleWindow({ ...p.win, body: p.body(), cls: 'console--short', id: p.id ?? '' })}</div>
     </div>`)}</div>
 </div></section>
 
 <section class="section tile-bg"><div class="wrap">
   <div class="center"><p class="eyebrow reveal">Built in, not bolted on</p><h2 class="h1 reveal">Shared capacity.<br>Private everything else.</h2></div>
   <div class="bento">
-    <div class="card card--3 reveal"><p class="card__k">Organisations</p><h3 class="card__title">Each tenant, its own world.</h3><p class="card__text">Identity organisations keep users, keys and models apart — one sign-in per tenant.</p></div>
+    <div class="card card--3 reveal"><p class="card__k">Organisations</p><h3 class="card__title">Each tenant, its own world.</h3><p class="card__text">Every sign-in carries the tenant's organisation, so users, keys, models and usage stay apart.</p></div>
     <div class="card card--3 reveal" style="--i:1"><p class="card__k">Placement</p><h3 class="card__title">Data stays where it must.</h3><p class="card__text">Route only to the sites a tenant's plan allows: by region, by sovereignty, by hardware.</p></div>
     <div class="card card--3 reveal" style="--i:2"><p class="card__k">Smart routing</p><h3 class="card__title">The least-busy GPU answers.</h3><p class="card__text">The MaaS gateway and llm-d send each request where it will be served fastest.</p></div>
     <div class="card card--3 reveal" style="--i:3"><p class="card__k">Observability</p><h3 class="card__title">Every tenant sees only its own metrics.</h3><p class="card__text">Logs and metrics from all sites, filtered per organisation.</p></div>
   </div>
 </div></section>
 
+<section class="section stage" id="identity"><div class="wrap">
+  <div class="center"><p class="eyebrow reveal">Two front doors</p><h2 class="h1 reveal">People sign in.<br><span class="grad">Apps bring a key.</span></h2>
+  <p class="lead reveal">Tenant users sign in with their company account through one shared sign-in contract for the whole grid; their applications call models with API keys. Neither ever needs a Kubernetes account.</p>
+  ${toggleGroup('data-door-seg', Object.entries(DOORS).map(([k, d]) => [k, d.name, d.icon]), 'person', 'reveal')}</div>
+  <div class="reveal" style="margin-top:44px">${doorsSvg()}</div>
+  <div class="bento" style="margin-top:44px">
+    <div class="card card--3 reveal"><p class="card__k">One issuer</p><h3 class="card__title">One OpenID Connect sign-in for the grid.</h3><p class="card__text">Each tenant's identity provider is brokered behind it, so people use the company account they already have.</p></div>
+    <div class="card card--3 reveal" style="--i:1"><p class="card__k">Organisation on every token</p><h3 class="card__title">The tenant is stamped by the grid, not claimed by the client.</h3><p class="card__text">The sign-in broker sets the organisation; the gateway validates every token and replaces any identity headers a client sends.</p></div>
+    <div class="card card--3 reveal" style="--i:2"><p class="card__k">No Kubernetes identity</p><h3 class="card__title">Tenant users never become cluster users.</h3><p class="card__text">No accounts, roles or service accounts are created for them on any site.</p></div>
+    <div class="card card--3 reveal" style="--i:3"><p class="card__k">Runs without Kubernetes</p><h3 class="card__title">The grid's consoles need no cluster behind them.</h3><p class="card__text">The tenant portal and its backend talk to the grid's APIs only, so they can run wherever the provider hosts them.</p></div>
+  </div>
+</div></section>
+
 <section class="section"><div class="wrap">
   <div class="center"><p class="eyebrow reveal">The road</p><h2 class="h1 reveal">The evolution of<br><span class="grad">Models-as-a-Service.</span></h2>
-  <p class="lead reveal">AI Grid builds on the same APIs and the same portal, so what teams learn on one cluster carries over to the grid.</p></div>
+  <p class="lead reveal">AI Grid builds on the same APIs and the same self-service screens, so what teams learn on one OpenShift AI cluster carries over to the grid.</p></div>
   <div class="bento" style="margin-top:44px">${STEPS.map((s, i) => html`<div class="card card--2 reveal" style="--i:${i}"><p class="card__k">0${i + 1}</p><h3 class="card__title">${s.t}</h3><p class="card__text">${s.p}</p><div class="card__visual">${label(s.n, i ? 'orange' : 'green')}</div></div>`)}</div>
-  <p class="center muted reveal" style="margin-top:28px;font-size:13px">AI Grid is a Technology Preview direction; its APIs are in preview and can change.</p>
+  <p class="center muted reveal" style="margin-top:28px;font-size:13px">AI Grid is a Technology Preview; its APIs are in preview and can change.</p>
 </div></section>
 
 ${platformSection('aigrid')}
@@ -135,7 +196,34 @@ ${productsQuad('aigrid')}`;
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !reduced()) { btn.click(); io.disconnect(); } }, { threshold: .5 });
     io.observe(svg);
 
+    // Tenant portal: browse → create a key → usage, on a loop
+    const tp = Sc.player($('#tenant-console', root));
+    tp.play((w, live) => Sc.loop(w, live, [tenantBrowse, tenantKey, tenantUsage], 2600));
+
+    // Two front doors: the chosen path lights up and a request travels along it
+    const dsvg = $('[data-doors]', root), dverdict = $('[data-door-verdict]', root);
+    let doorRun = 0;
+    const door = async (id) => {
+      const run = ++doorRun;
+      $$('[data-door]', dsvg).forEach((g) => { g.style.opacity = g.dataset.door === id ? 1 : 0.3; $$('[data-door-hop], [data-door-link]', g).forEach((e) => e.classList.remove('is-hot')); });
+      dverdict.textContent = '';
+      const g = $(`[data-door="${id}"]`, dsvg), hops = $$('[data-door-hop]', g), links = $$('[data-door-link]', g);
+      hops[0].classList.add('is-hot');
+      for (let i = 0; i < links.length; i++) {
+        if (!alive || run !== doorRun) return;
+        links[i].classList.add('is-hot');
+        await travel(dsvg, links[i], { dur: 420 });
+        if (!alive || run !== doorRun) return;
+        hops[i + 1].classList.add('is-hot');
+      }
+      dverdict.textContent = DOORS[id].verdict; dverdict.style.fill = '#7ee787';
+    };
+    let doorPick = 'person';
+    mountSeg($('[data-door-seg]', root), (v) => { doorPick = v; door(v); });
+    const dio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { door(doorPick); dio.disconnect(); } }, { threshold: .5 });
+    dio.observe(dsvg);
+
     mountPlatform(root, 'aigrid');
-    return () => { alive = false; clearInterval(drift); io.disconnect(); };
+    return () => { alive = false; clearInterval(drift); io.disconnect(); dio.disconnect(); tp.stop(); };
   },
 };

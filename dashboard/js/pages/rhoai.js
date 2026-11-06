@@ -1,6 +1,7 @@
 // Red Hat OpenShift AI — the main product page. Screens are the real console rebuilt with PatternFly (js/screens.js),
-// animated by js/scenes.js.
-import { html, icon, rhIcon, $, $$, mountScrolly, mountSeg, toggleGroup, label, reduced } from '../lib.js';
+// animated by js/scenes.js. Models-as-a-Service is a capability of OpenShift AI: its section (#maas) follows a request
+// through the gateway and shows the developer, AI engineer and admin screens.
+import { html, icon, rhIcon, curve, travel, sleep, $, $$, mountScrolly, mountSeg, toggleGroup, label, reduced } from '../lib.js';
 import { consoleWindow, go } from '../console.js';
 import * as S from '../screens.js';
 import * as Sc from '../scenes.js';
@@ -39,6 +40,51 @@ const MODS = [
   { id: 'notebooks', name: 'Workbenches', d: 'Notebooks and IDEs on GPUs', comps: ['workbenches'], on: false },
   { id: 'mlflow', name: 'MLflow', d: 'Needs the MLflow operator', comps: ['mlflowoperator'], on: false },
 ];
+/* ---------- Models-as-a-Service ---------- */
+async function maasKey(win, live) {
+  await go(win, { current: 'apikeys', body: S.apiKeys() });
+  await sleep(1000);
+  const b = $('[data-create-key]', win); b?.classList.add('is-pressed'); await sleep(400); b?.classList.remove('is-pressed');
+  if (!live()) return;
+  $('[data-keys-table] tbody', win).insertAdjacentHTML('afterbegin', S.keyRow());
+  await sleep(500);
+  const main = $('.pf-v6-c-page__main-container', win); main.style.position = 'relative';
+  if (live()) main.insertAdjacentHTML('beforeend', S.saveKeyModal());
+  await sleep(2600);
+  $('.pf-v6-c-backdrop', win)?.remove();
+}
+
+const MAAS_ROLES = {
+  dev: { name: 'Application developer', icon: 'Build', current: 'apikeys', screen: () => S.apiKeys(), scene: maasKey,
+    can: ['See only the models your subscriptions allow.', 'Create an OpenAI-compatible key in seconds — shown once, revoked by you.', 'Follow your own token usage.'] },
+  ai: { name: 'AI engineer', icon: 'ModelConnectionRocket', current: 'endpoints', screen: S.aiAssets,
+    can: ['Publish a deployed model with one choice in the deploy wizard.', 'Govern embedding models and external providers like any other model.', 'Use the same endpoints from the Playground, AutoRAG and your code.'] },
+  admin: { name: 'Platform admin', icon: 'Permissions', current: 'governance', screen: S.governance,
+    can: ['Create subscriptions and authorization policies with token limits per group.', 'Bring external providers under the same keys, limits and audit.', 'Revoke keys in bulk, by user or by subscription.'] },
+};
+
+const TIERS = { free: { rpm: 5, label: 'Free', lat: 1.9 }, standard: { rpm: 60, label: 'Standard', lat: 0.9 }, premium: { rpm: 600, label: 'Premium', lat: 0.6 } };
+const HOPS = [
+  { id: 'app', t: 'Your app', s: 'API key' },
+  { id: 'gw', t: 'MaaS gateway', s: 'One URL for all models' },
+  { id: 'auth', t: 'Authorino', s: 'Key → subscription' },
+  { id: 'limit', t: 'Limitador', s: 'Rate · tokens · tier' },
+  { id: 'llmd', t: 'llm-d', s: 'Smart routing' },
+  { id: 'model', t: 'Model', s: 'granite-3.3-8b' },
+];
+
+function flowSvg() {
+  const W = 1040, H = 200, w = 148, h = 64, gap = (W - HOPS.length * w) / (HOPS.length - 1), y = 60;
+  let s = '';
+  HOPS.forEach((n, i) => {
+    const x = i * (w + gap);
+    if (i) s += `<path class="link" data-hop-link="${i}" d="${curve(x - gap, y + h / 2, x, y + h / 2)}"/>`;
+    s += `<g class="node" data-hop="${n.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/><text class="node__t" x="${x + w / 2}" y="${y + 28}" text-anchor="middle">${n.t}</text><text class="node__s" x="${x + w / 2}" y="${y + 46}" text-anchor="middle">${n.s}</text></g>`;
+  });
+  s += `<text class="node__s" data-verdict x="${W / 2}" y="${y + h + 50}" text-anchor="middle" style="font-size:14px"></text>`;
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" data-flow>${s}</svg>`;
+}
+
 const COMPS = ['aiHub', 'kserve', 'aigateway.modelsAsAService', 'aipipelines', 'trustyai', 'workbenches', 'mlflowoperator'];
 export default {
   id: 'rhoai', label: 'OpenShift AI', title: 'Red Hat OpenShift AI', icon: 'AiExperience',
@@ -49,7 +95,7 @@ export default {
     <p class="eyebrow reveal">Red Hat OpenShift AI</p>
     <h1 class="h-hero reveal" style="--i:1">Your AI platform.<br><span class="grad">Every step, one place.</span></h1>
     <p class="lead reveal" style="--i:2">Find a model, deploy it, share it, build on it, measure it and automate it — on the hybrid cloud you already run, with only the features you choose.</p>
-    <div class="cta reveal" style="--i:3"><a href="#journey">See how it works</a><a href="#configure">Make it yours</a></div>
+    <div class="cta reveal" style="--i:3"><a href="#journey">See how it works</a><a href="#maas">Models-as-a-Service</a><a href="#configure">Make it yours</a></div>
   </div>
   <div class="hero__visual reveal" style="--i:4">${consoleWindow({ nav: S.RHOAI_NAV, current: 'models', body: S.catalog(), id: 'hero-console', cls: 'console--tall' })}</div>
 </div></section>
@@ -69,6 +115,33 @@ export default {
   <div class="split reveal">
     <div data-persona-copy></div>
     <div>${consoleWindow({ nav: S.RHOAI_NAV, current: 'projects', body: S.workbenches(), id: 'persona-console', cls: 'console--short' })}</div>
+  </div>
+</div></section>
+
+<section class="section stage" id="maas"><div class="wrap">
+  <div class="center"><p class="eyebrow reveal">Models-as-a-Service, built in</p><h2 class="h1 reveal">Every model,<br><span class="grad">a product.</span></h2>
+  <p class="lead reveal">Publish the models you run — and the ones you rent — behind one OpenAI-compatible API, with subscriptions, API keys, token limits and usage. Pick a tier and send requests: Authorino checks the key, Limitador applies the subscription's limits and llm-d picks the best replica. The user's own token never reaches the model.</p>
+  ${toggleGroup('data-tier-seg', Object.entries(TIERS).map(([k, t]) => [k, t.label]), 'standard', 'reveal')}</div>
+  <div class="reveal" style="margin-top:48px">${flowSvg()}</div>
+  <div class="center reveal"><button class="pf-v6-c-button pf-m-primary pf-m-display-lg" data-send><span class="pf-v6-c-button__text">Send 10 requests</span></button></div>
+  <div class="stats" style="margin-top:56px">
+    <div class="stat"><div class="stat__v" data-ok>0</div><div class="stat__l">served</div></div>
+    <div class="stat"><div class="stat__v" data-limited>0</div><div class="stat__l">held back by the tier's limit</div></div>
+    <div class="stat"><div class="stat__v" data-lat>—</div><div class="stat__l">typical latency</div></div>
+    <div class="stat"><div class="stat__v" data-rpm>60</div><div class="stat__l">requests per minute allowed</div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap center">
+  <p class="eyebrow reveal">Governed self-service</p><h2 class="h1 reveal">GPUs are expensive.<br><span class="muted">Share them like it.</span></h2>
+  <p class="lead reveal">Developers help themselves to endpoints, keys and usage, behind your company sign-in. Admins govern subscriptions, limits and providers from the same console — no tickets, no second product to run.</p>
+  ${toggleGroup('data-role-seg', Object.entries(MAAS_ROLES).map(([k, r]) => [k, r.name, r.icon]), 'dev', 'reveal')}
+  <div class="split reveal"><div data-role-copy></div><div data-role-window></div></div>
+  <div class="bento" style="text-align:left">
+    <div class="card card--4 reveal"><p class="card__k">One front door</p><h3 class="card__title">Your models and hosted ones, behind the same key.</h3><p class="card__text">An OpenAI-compatible endpoint for everything you publish — self-hosted on vLLM and llm-d, or external providers — with one set of rules.</p></div>
+    <div class="card card--2 reveal" style="--i:1"><p class="card__k">Fair by design</p><p class="card__big">Tiers</p><p class="card__text">Rate limits and token budgets per subscription and group.</p></div>
+    <div class="card card--3 reveal" style="--i:2"><p class="card__k">Know the cost</p><h3 class="card__title">Usage per key, model and team.</h3><p class="card__text">The data you need for chargeback and capacity planning.</p></div>
+    <div class="card card--3 reveal" style="--i:3"><p class="card__k">Grows into AI Grid</p><h3 class="card__title">The same APIs, across many sites.</h3><p class="card__text">AI Grid builds on Models-as-a-Service to serve many organisations across clusters. <a href="#aigrid" data-go="aigrid">Explore AI Grid</a></p></div>
   </div>
 </div></section>
 
@@ -99,7 +172,7 @@ export default {
   <div class="stats">
     <div class="stat reveal"><div class="stat__v">14</div><div class="stat__l">feature modules on one platform</div></div>
     <div class="stat reveal" style="--i:1"><div class="stat__v">3</div><div class="stat__l">capabilities GA in 3.6: Gen AI studio, AutoML, AutoRAG</div></div>
-    <div class="stat reveal" style="--i:2"><div class="stat__v">4</div><div class="stat__l">products from one codebase</div></div>
+    <div class="stat reveal" style="--i:2"><div class="stat__v">3</div><div class="stat__l">products from one codebase</div></div>
     <div class="stat reveal" style="--i:3"><div class="stat__v">16</div><div class="stat__l">platform components you switch on or off</div></div>
   </div>
 </div></section>
@@ -134,11 +207,61 @@ ${productsQuad('rhoai')}`;
     };
     mountSeg($('[data-persona-seg]', root), persona); persona('ds');
 
+    stop.push(mountMaas(root));
     stop.push(mountConfigurator(root));
     mountPlatform(root, 'rhoai');
     return () => stop.forEach((f) => f?.());
   },
 };
+
+function mountMaas(root) {
+  let alive = true, tier = 'standard';
+  const svg = $('[data-flow]', root), verdict = $('[data-verdict]', root);
+  const counters = { ok: 0, limited: 0 };
+  const set = (k, v) => { $(`[data-${k}]`, root).textContent = v; };
+  mountSeg($('[data-tier-seg]', root), (v) => { tier = v; counters.ok = counters.limited = 0; set('ok', 0); set('limited', 0); set('lat', '—'); set('rpm', TIERS[v].rpm); verdict.textContent = ''; });
+
+  const hop = (id, on) => $(`[data-hop="${id}"]`, svg)?.classList.toggle('is-hot', on);
+  const one = async (n) => {
+    const allowed = n < TIERS[tier].rpm;
+    const links = $$('[data-hop-link]', svg);
+    hop('app', true);
+    for (let i = 0; i < links.length && alive; i++) {
+      links[i].classList.add('is-hot'); hop(HOPS[i + 1].id, true);
+      await travel(svg, links[i], { dur: 260 });
+      links[i].classList.remove('is-hot');
+      if (HOPS[i + 1].id === 'limit' && !allowed) {
+        counters.limited++; set('limited', counters.limited);
+        verdict.textContent = `429 · ${TIERS[tier].label} allows ${TIERS[tier].rpm} requests per minute — upgrade the subscription or wait`;
+        verdict.style.fill = '#ff9f0a'; HOPS.forEach((h) => hop(h.id, false)); return;
+      }
+    }
+    if (!alive) return;
+    counters.ok++; set('ok', counters.ok); set('lat', `${TIERS[tier].lat} s`);
+    verdict.textContent = `200 · answered by replica ${1 + (n % 3)} of granite-3.3-8b`; verdict.style.fill = '#7ee787';
+    HOPS.forEach((h) => hop(h.id, false));
+  };
+  const btn = $('[data-send]', root);
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; counters.ok = counters.limited = 0; set('ok', 0); set('limited', 0);
+    for (let n = 0; n < 10 && alive; n++) { one(n); await sleep(220); }
+    await sleep(1800); btn.disabled = false;
+  });
+
+  const copy = $('[data-role-copy]', root), slot = $('[data-role-window]', root);
+  let rp = null;
+  const role = (id) => {
+    const r = MAAS_ROLES[id];
+    copy.innerHTML = html`<span class="quad__icon">${rhIcon(r.icon, { size: 26, color: '#ee0000' })}</span><h3 class="h2" style="margin-top:18px">${r.name}</h3>
+      <ul class="can">${r.can.map((c) => `<li>${icon('check', { size: 20, color: '#3d7317', stroke: 2 })}<span>${c}</span></li>`)}</ul>`;
+    rp?.stop();
+    slot.innerHTML = consoleWindow({ nav: S.RHOAI_NAV, current: r.current, body: r.screen(), cls: 'console--short' });
+    rp = Sc.player($('.console', slot));
+    if (r.scene) rp.play(r.scene);
+  };
+  mountSeg($('[data-role-seg]', root), role); role('dev');
+  return () => { alive = false; rp?.stop(); };
+}
 
 function mountConfigurator(root) {
   const state = Object.fromEntries(MODS.map((m) => [m.id, m.on]));

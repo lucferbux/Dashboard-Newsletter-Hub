@@ -18,12 +18,6 @@ export const RHOAI_NAV = [
   { id: 'settings', label: 'Settings', icon: 'SettingsNav', items: [{ id: 'hwprofiles', label: 'Hardware profiles' }, { id: 'deploysettings', label: 'Model deployment settings' }, { id: 'users', label: 'User management' }, { id: 'governance', label: 'MaaS governance' }] },
 ];
 
-export const PORTAL_NAV = [
-  { id: 'endpoints', label: 'AI asset endpoints', icon: 'AiAssetEndpoints' },
-  { id: 'apikeys', label: 'API keys', icon: 'ApiKeysAndSubscriptions' },
-  { id: 'observability', label: 'Observability dashboard', icon: 'ObserveAndMonitorNav' },
-];
-
 export const XKS_NAV = [
   { id: 'models', label: 'Models', icon: 'AiHubNav' },
   { id: 'deployments', label: 'Deployments', icon: 'DeployedModel' },
@@ -175,10 +169,10 @@ export const apiKeys = (fresh = false) => html`${pageHeader('ApiKeysAndSubscript
     ['<b>batch-summaries</b>', status('ok', 'Active'), 'Premium', 'ana.garcia', '1 h ago', 'in 30 days'],
   ], { attrs: 'data-keys-table' })}`;
 export const keyRow = () => tr(['<b>fraud-agent</b>', status('ok', 'Active'), 'Standard', 'ana.garcia', 'never', 'in 90 days'], 'is-new');
-export const saveKeyModal = () => html`<div class="pf-v6-c-backdrop" style="position:absolute;inset:0;display:grid;place-items:center;z-index:4">
+export const saveKeyModal = (baseUrl = 'https://maas.apps.cluster.example.com/v1') => html`<div class="pf-v6-c-backdrop" style="position:absolute;inset:0;display:grid;place-items:center;z-index:4">
   <div class="pf-v6-c-modal-box pf-m-md" role="dialog" style="max-width:620px"><header class="pf-v6-c-modal-box__header"><h1 class="pf-v6-c-modal-box__title"><span class="pf-v6-c-modal-box__title-text">Save your API key</span></h1></header>
   <div class="pf-v6-c-modal-box__body"><div class="pf-v6-c-alert pf-m-inline pf-m-warning pf-m-plain" style="margin-bottom:14px"><p class="pf-v6-c-alert__title">This is the only time the key is shown.</p></div>
-  ${fg('API key', copyField('sk-maas-•••••••••••••••••••••Q7f2'))}${fg('Base URL', copyField('https://maas.apps.cluster.example.com/v1'))}${fg('Model ID', copyField('granite-3-3-8b-instruct'))}
+  ${fg('API key', copyField('sk-maas-•••••••••••••••••••••Q7f2'))}${fg('Base URL', copyField(baseUrl))}${fg('Model ID', copyField('granite-3-3-8b-instruct'))}
   ${fg('Usage example', `<pre class="code-chip" style="display:block;padding:10px;white-space:pre;margin:0">curl $BASE_URL/chat/completions \\\n  -H "Authorization: Bearer $API_KEY" \\\n  -d '{"model":"granite-3-3-8b-instruct","messages":[…]}'</pre>`)}</div>
   <footer class="pf-v6-c-modal-box__footer">${btn('Close')}</footer></div></div>`;
 
@@ -195,14 +189,6 @@ export const externalModels = () => html`${pageHeader('ApiKeysAndSubscriptions',
   ${table(['Model', 'Provider references', 'Status'], [
     ['<b>gpt-4o</b>', 'openai-prod', status('ok', 'Ready')],
     ['<b>claude-sonnet</b>', 'bedrock-eu', status('ok', 'Ready')],
-  ])}`;
-
-export const portalEndpoints = () => html`${pageHeader('AiAssetEndpoints', 'AI asset endpoints', 'Models your subscriptions give you access to.', '#ffe9e0')}
-  ${table(['Model', 'Use case', 'Capabilities', 'Status', 'Access details'], [
-    ['<b>granite-3-3-8b-instruct</b>', 'Chat assistant', label('Tool calling', 'blue'), status('ok', 'Ready'), '<a>View</a>'],
-    ['<b>llama-3-3-70b</b>', 'Summarization', label('Long context', 'blue'), status('ok', 'Ready'), '<a>View</a>'],
-    ['<b>granite-embedding-278m</b>', 'Retrieval', label('Embeddings', 'blue'), status('ok', 'Ready'), '<a>View</a>'],
-    ['<b>gpt-4o</b>', 'General', label('Vision', 'blue'), status('ok', 'Ready'), '<a>View</a>'],
   ])}`;
 
 export const usageDashboard = () => html`${pageHeader('ObserveAndMonitorNav', 'Observability dashboard', 'Token usage for your API keys this month.', '#e0f0ff')}
