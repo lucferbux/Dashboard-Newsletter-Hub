@@ -16,10 +16,10 @@ export default [
   {
     title: 'For the Organization',
     icon: 'enterprise',
-    description: 'One platform layer, three products, faster delivery.',
+    description: 'One platform layer, every console we ship, faster delivery.',
     points: [
       'Faster delivery with parallel development across 10+ teams',
-      'One codebase, three products — OpenShift AI, xKS and AI Grid, no forks',
+      'One codebase, no forks — OpenShift AI, xKS and the MaaS Portal behind the AI Grid tenant UI',
       'Two platform teams: Pewter for the architecture, Monarch for the engineering system',
       'Community contribution via an upstream-first approach to Kubeflow',
       'Dashboard Operator enabling independent release cycles',
@@ -32,7 +32,7 @@ export default [
     icon: 'user-check',
     description: 'The same reliable, secure experience wherever Red Hat AI runs.',
     points: [
-      'Same platform experience on OpenShift, on any Kubernetes (xKS) and in AI Grid',
+      'Same platform experience on OpenShift, on any Kubernetes (xKS) and in the AI Grid tenant portal',
       'Self-service Models-as-a-Service inside OpenShift AI; its portal grew into the AI Grid tenant UI',
       'Reliability with per-module fault isolation',
       'Built-in observability via Perses dashboards',

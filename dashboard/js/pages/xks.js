@@ -65,7 +65,7 @@ export default {
 
 <section class="section stage"><div class="wrap">
   <div class="center"><p class="eyebrow reveal">Built once</p><h2 class="h1 reveal">One commit.<br><span class="grad">Every platform.</span></h2>
-  <p class="lead reveal">OpenShift AI, Red Hat AI on any Kubernetes and AI Grid are built from the same codebase and tested together, so a fix lands in all three at once.</p></div>
+  <p class="lead reveal">OpenShift AI and Red Hat AI on any Kubernetes are built from the same codebase and tested together, so a fix lands in both at once — and in AI Grid\'s tenant portal too.</p></div>
   <div class="reveal" style="margin-top:44px">${buildSvg()}</div>
   <div class="center reveal"><button class="pf-v6-c-button pf-m-primary pf-m-display-lg" data-ship><span class="pf-v6-c-button__text">Ship a fix</span></button></div>
 </div></section>

@@ -11,7 +11,7 @@ export const PRODUCTS = [
 export function productsQuad(current) {
   return html`<section class="section tile-bg"><div class="wrap center">
     <p class="eyebrow reveal">One platform</p>
-    <h2 class="h1 reveal">Three ways to run AI.<br><span class="muted">One codebase underneath.</span></h2>
+    <h2 class="h1 reveal">Three ways to run AI.<br><span class="muted">The same foundations underneath.</span></h2>
     <div class="quad">${PRODUCTS.map((p, i) => html`<button class="quad__item reveal" style="--i:${i}" data-go="${p.id}" ${p.id === current ? 'aria-current="page"' : ''}>
       <span class="quad__tile quad__tile--${p.id}">${rhIcon(p.icon, { size: 24, color: '#fff' })}</span>
       <b class="quad__name">${p.name}</b><span class="quad__line">${p.line}</span>
@@ -32,7 +32,7 @@ const TARGETS = {
   xks: { name: 'Red Hat AI on xKS', sub: 'Single container · AKS first', mods: ['serving'],
     note: 'The first new distribution: one self-contained Go container, the shell served by Core BFF, with model serving on KServe and llm-d. Helm install, Gateway API routing, cert-manager TLS and your OIDC provider — no OpenShift needed. Models-as-a-Service on xKS is coming in 3.7. Technology Preview.' },
   aigrid: { name: 'AI Grid', sub: 'Multi-cluster · tenants', mods: ['maas', 'genai', 'obs'],
-    note: 'The tenant portal is built from the Models-as-a-Service screens and talks to the grid\'s APIs only — it runs without Kubernetes. Providers get a console for clusters, organisations, models and monitoring. Technology Preview.' },
+    note: 'The tenant portal is the Models-as-a-Service self-service UI from this codebase, served by Core BFF and talking to the grid\'s APIs only — no Kubernetes account needed. The grid itself and its provider console are built by the AI Grid team. Technology Preview.' },
 };
 
 export function platformSection(focus = 'rhoai') {
@@ -52,7 +52,7 @@ export function platformSection(focus = 'rhoai') {
       <text class="node__t" x="${px + 18}" y="${ty(i) + 25}">${t.name}</text><text class="node__s" x="${px + 18}" y="${ty(i) + 43}">${t.sub}</text></g>`;
   });
   svg += `<g class="node is-hot"><rect x="${cx - 115}" y="${cy - 40}" width="230" height="80" rx="18"/>
-      <text class="node__t" x="${cx}" y="${cy - 6}" text-anchor="middle">Core BFF</text><text class="node__s" x="${cx}" y="${cy + 14}" text-anchor="middle">One Go backend for every product</text></g>
+      <text class="node__t" x="${cx}" y="${cy - 6}" text-anchor="middle">Core BFF</text><text class="node__s" x="${cx}" y="${cy + 14}" text-anchor="middle">One Go backend for every console</text></g>
     <g class="node"><rect x="${cx - 90}" y="${cy - 150}" width="180" height="58" rx="14"/>
       <text class="node__t" x="${cx}" y="${cy - 118}" text-anchor="middle">Dashboard operator</text><text class="node__s" x="${cx}" y="${cy - 101}" text-anchor="middle">Deploys only what is on</text></g>
     <path class="link" d="M${cx},${cy - 92} L${cx},${cy - 40}" stroke-dasharray="3 4"/>
@@ -61,8 +61,8 @@ export function platformSection(focus = 'rhoai') {
     <path class="link" d="M${cx},${cy + 40} L${cx},${cy + 92}" stroke-dasharray="3 4"/>`;
   return html`<section class="section" id="platform-map"><div class="wrap">
     <div class="center"><p class="eyebrow reveal">One platform under every product</p>
-      <h2 class="h1 reveal">One codebase.<br><span class="muted">Three products.</span></h2>
-      <p class="lead reveal">OpenShift AI, Red Hat AI on any Kubernetes and AI Grid are built from one codebase and deployed by one operator, with Core BFF as the shared Go backend for all three. Every feature is an independent module, most with their own backend and their own pod — each product takes only the ones it needs.</p>
+      <h2 class="h1 reveal">One codebase.<br><span class="muted">Every console we ship.</span></h2>
+      <p class="lead reveal">OpenShift AI and Red Hat AI on any Kubernetes are built from one codebase and deployed by one operator, with Core BFF as the shared Go backend. AI Grid\'s tenant portal comes from the same codebase; the grid and its provider console are built by the AI Grid team. Every feature is an independent module, most with their own backend and their own pod — each product takes only the ones it needs.</p>
       ${toggleGroup('data-platform-seg', Object.entries(TARGETS).map(([id, t]) => [id, t.name]), focus, 'reveal')}
     </div>
     <div class="reveal" style="margin-top:40px"><svg class="diagram" viewBox="0 0 ${W} ${H}" data-platform-svg>${svg}</svg></div>

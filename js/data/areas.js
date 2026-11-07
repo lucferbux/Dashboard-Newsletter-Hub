@@ -31,7 +31,7 @@ export default [
     team: 'pewter',
     title: 'Distributions',
     icon: 'distribute',
-    summary: 'Three products from one codebase: Red Hat OpenShift AI, Red Hat AI on any Kubernetes (xKS, model serving with llm-d, Tech Preview on Azure AKS with Entra ID first) and AI Grid (Tech Preview, multi-cluster inference). MaaS on xKS is planned for AKS, EKS and CoreWeave.',
+    summary: 'Two products from one codebase, Red Hat OpenShift AI and Red Hat AI on any Kubernetes (xKS, model serving with llm-d, Tech Preview on Azure AKS with Entra ID first), plus the MaaS Portal that AI Grid uses as its tenant UI. MaaS on xKS is planned for AKS, EKS and CoreWeave.',
     href: '#architecture',
   },
   {

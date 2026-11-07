@@ -54,11 +54,11 @@ export default {
     },
     {
       id: 'ai-grid',
-      title: 'AI Grid tenant UI',
+      title: 'MaaS Portal and the AI Grid tenant UI',
       icon: 'regions',
       tone: 'teal',
       owner: 'shared',
-      summary: 'AI Grid turns a fleet of GPU clusters into one governed, multi-tenant inference platform. Its tenant UI grew out of the MaaS Portal code we shipped in 3.6: cross-cluster model discovery, API keys and usage, for tenant users who sign in through one shared OIDC issuer with no Kubernetes identity.',
+      summary: 'AI Grid turns a fleet of GPU clusters into one governed, multi-tenant inference platform, led by the AI Grid team. Its tenant UI is the MaaS Portal we shipped in 3.6, now developed with the AI Grid team. The platform part is what it runs on: the maas-portal distribution and the Core BFF image behind it. The tenant features below are theirs.',
       jira: ['RHAISTRAT-2875'],
       items: [
         { title: 'Tenant user UI: multi-cluster model discovery, API keys, usage', status: 'in-progress', jira: ['RHAISTRAT-2881'] },

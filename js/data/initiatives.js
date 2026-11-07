@@ -11,7 +11,7 @@ export default [
     title: 'AI Grid tenant UI',
     status: 'in-progress',
     area: 'distributions',
-    description: 'Multi-cluster inference, Tech Preview. The tenant UI grew out of the MaaS Portal; tenant users sign in through one shared OIDC issuer with no Kubernetes identity, and the Core BFF is its backend.',
+    description: 'Multi-cluster inference, Tech Preview, led by the AI Grid team. Its tenant UI is the MaaS Portal, served by the Core BFF image we ship; tenant users sign in through one shared OIDC issuer.',
   },
   {
     key: 'RHAISTRAT-1545',

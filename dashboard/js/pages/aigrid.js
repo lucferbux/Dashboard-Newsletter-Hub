@@ -145,7 +145,7 @@ export default {
     <div class="card card--3 reveal"><p class="card__k">One issuer</p><h3 class="card__title">One OpenID Connect sign-in for the grid.</h3><p class="card__text">Each tenant's identity provider is brokered behind it, so people use the company account they already have.</p></div>
     <div class="card card--3 reveal" style="--i:1"><p class="card__k">Organisation on every token</p><h3 class="card__title">The tenant is stamped by the grid, not claimed by the client.</h3><p class="card__text">The sign-in broker sets the organisation; the gateway validates every token and replaces any identity headers a client sends.</p></div>
     <div class="card card--3 reveal" style="--i:2"><p class="card__k">No Kubernetes identity</p><h3 class="card__title">Tenant users never become cluster users.</h3><p class="card__text">No accounts, roles or service accounts are created for them on any site.</p></div>
-    <div class="card card--3 reveal" style="--i:3"><p class="card__k">Runs without Kubernetes</p><h3 class="card__title">The grid's consoles need no cluster behind them.</h3><p class="card__text">The tenant portal and its backend talk to the grid's APIs only, so they can run wherever the provider hosts them.</p></div>
+    <div class="card card--3 reveal" style="--i:3"><p class="card__k">Runs without Kubernetes</p><h3 class="card__title">The tenant portal needs no cluster behind it.</h3><p class="card__text">The tenant portal and its backend talk to the grid's APIs only, so they can run wherever the provider hosts them.</p></div>
   </div>
 </div></section>
 

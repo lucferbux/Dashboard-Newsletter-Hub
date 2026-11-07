@@ -1,7 +1,7 @@
 // From the Distribution Matrix (Strategic Value section). `status` is inferred from the
 // badge: GA → 'live', TP → GA → 'in-progress'. The badge text is kept as the last cell.
 export default {
-  intro: 'The dashboard is no longer "the RHOAI console on OpenShift" — it\'s three packaged products built from one codebase: Red Hat OpenShift AI, Red Hat AI on any Kubernetes (xKS) and AI Grid, and selected by the operator. The Go <strong>Core BFF</strong> is the shared backend behind all of them: it already runs xKS and the AI Grid tenant UI (which grew out of the MaaS Portal), and in RHOAI it is being promoted from a side container to the main backend as Fastify is deprecated.',
+  intro: 'The dashboard is no longer "the RHOAI console on OpenShift" — it\'s packaged distributions built from one codebase: Red Hat OpenShift AI, Red Hat AI on any Kubernetes (xKS) and the MaaS Portal, which AI Grid uses as its tenant UI. AI Grid itself, the grid and its provider console, is led by the AI Grid team. The Go <strong>Core BFF</strong> is the shared backend behind our distributions: it already runs xKS and the MaaS Portal, and in RHOAI it is being promoted from a side container to the main backend as Fastify is deprecated.',
   columns: ['Packaging', 'Packages', 'Backend', 'Platform', 'Auth', 'Maturity'],
   rows: [
     {
@@ -19,11 +19,11 @@ export default {
       jira: ['RHAISTRAT-2252', 'RHAISTRAT-1722', 'RHOAIENG-65252'],
     },
     {
-      name: 'AI Grid',
+      name: 'MaaS Portal · AI Grid tenant UI',
       icon: 'tenant',
       // Nov 2026: the MaaS Portal is no longer a separate product; it is the AI Grid tenant UI.
       status: 'in-progress',
-      cells: ['Frontend-only (grew out of the MaaS Portal)', 'maas in Grid mode', 'Core BFF', 'Multi-cluster', 'One shared OIDC issuer; no Kubernetes identity', 'Tech Preview'],
+      cells: ['Frontend-only distribution (maas-portal)', 'maas', 'Core BFF image', 'Runs in an AI Grid led by the AI Grid team', 'One shared OIDC issuer (ODH-ADR-MS-0007)', 'Tech Preview'],
       jira: ['RHAISTRAT-2881', 'RHAISTRAT-3103'],
     },
   ],

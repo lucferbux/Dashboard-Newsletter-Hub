@@ -72,8 +72,8 @@ export default [
   },
   {
     id: 'maas',
-    label: 'AI Grid tenant UI',
-    intro: 'AI Grid (Tech Preview) is multi-cluster inference. Its tenant UI grew out of the MaaS Portal we shipped in 3.6: a frontend-only odh-dashboard distribution that bundles only the <code>maas</code> and <code>gen-ai</code> packages, with the Go Core BFF behind it. Tenant users sign in through one shared OIDC issuer and need no Kubernetes identity. The stack below is the MaaS Portal as it shipped, the base the tenant UI builds on.',
+    label: 'MaaS Portal',
+    intro: 'The MaaS Portal we shipped in 3.6, which AI Grid (Tech Preview, led by the AI Grid team) now uses as its tenant UI: a frontend-only odh-dashboard distribution that bundles only the <code>maas</code> and <code>gen-ai</code> packages, with the Go Core BFF behind it. Tenant users sign in through one shared OIDC issuer and need no Kubernetes identity. The stack below is the MaaS Portal as it shipped in 3.6. The AI Grid architecture around it belongs to the AI Grid team and is not shown here.',
     layers: [
       { id: 'consumer', name: 'MaaS Consumer', items: [], note: 'Application developer / external user — no OpenShift account' },
       { id: 'gateway', name: 'data-science-gateway', owner: 'platform', items: [], note: 'Auth-agnostic — inherits BYO-OIDC or OpenShift auth; the portal engineers no auth of its own' },
