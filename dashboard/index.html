@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="pf-v6-theme-felt pf-v6-theme-glass">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,17 @@
   <link rel="stylesheet" href="vendor/patternfly/patternfly-no-globals.css">
   <link rel="stylesheet" href="vendor/patternfly/chatbot.css">
   <link rel="stylesheet" href="css/pf-dark-scope.css">
+  <link rel="stylesheet" href="css/pf-theme-scope.css">
+  <script>
+    // Felt + Glass, as the RHOAI dashboard ships from 3.7 (odh-dashboard#10592), with its "System" contrast:
+    // the OS asking for more contrast or reduced transparency turns Glass off (Glass Mode Handbook off-ramp).
+    try {
+      var r = document.documentElement.classList;
+      var hc = matchMedia('(prefers-contrast: more)').matches;
+      r.toggle('pf-v6-theme-high-contrast', hc);
+      r.toggle('pf-v6-theme-glass', !hc && !matchMedia('(prefers-reduced-transparency: reduce)').matches);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/product.css">
   <link rel="stylesheet" href="css/console.css">
   <link rel="icon" href="assets/rhoai-favicon.svg">

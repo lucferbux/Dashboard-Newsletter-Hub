@@ -10,7 +10,11 @@
 .console__url svg { width: 10px; height: 10px; }
 
 /* the scaled console */
-.console__page.pf-v6-c-page { --z-max: .74; --z: var(--z-max); --h: 560px; zoom: var(--z); height: calc(var(--h) / var(--z)); min-height: 0; overflow: hidden; background: var(--pf-t--global--background--color--secondary--default, #f2f2f2); }
+.console__page.pf-v6-c-page { --z-max: .74; --z: var(--z-max); --h: 560px; zoom: var(--z); height: calc(var(--h) / var(--z)); min-height: 0; overflow: hidden;
+  /* The real dashboard paints the Glass backdrop on <html> (a PatternFly global this vendored no-globals build
+     omits), so each console paints it itself: the Felt/Glass image token over the page colour token. */
+  background-color: var(--pf-v6-c-page--BackgroundColor, #f2f2f2);
+  background-image: var(--pf-t--global--background--image--default, none); background-size: cover; background-position: center; }
 .console--tall .console__page.pf-v6-c-page { --h: 640px; }
 .console--short .console__page.pf-v6-c-page { --h: 470px; }
 .console__page .pf-v6-c-masthead { --pf-v6-c-masthead--PaddingBlockStart: 12px; --pf-v6-c-masthead--PaddingBlockEnd: 12px; }

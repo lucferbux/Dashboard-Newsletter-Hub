@@ -39,6 +39,7 @@ external-link
 link
 information
 light-mode
+auto-light-dark-mode
 dark-mode
 arrow-right
 long-arrow-right

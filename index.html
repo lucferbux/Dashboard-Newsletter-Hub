@@ -12,13 +12,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@patternfly/patternfly@6.6.1/patternfly-addons.css">
   <link rel="stylesheet" href="css/site.css">
   <script>
-    // Theme before first paint (light · dark · felt), remembered per browser.
-    try {
-      const t = localStorage.getItem('mo-theme');
-      const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('pf-v6-theme-dark', dark);
-      document.documentElement.classList.toggle('pf-v6-theme-felt', t === 'felt');
-    } catch (e) {}
+    // Theme classes before first paint, mirroring the RHOAI dashboard (odh-dashboard#10592):
+    // Felt is always on; colour scheme (system · light · dark) and contrast mode
+    // (system · default · high contrast · glass) are remembered per browser. "System" contrast is Glass
+    // unless the OS asks for more contrast or reduced transparency. Glass and high contrast never combine.
+    (function () {
+      var r = document.documentElement.classList;
+      r.add('pf-v6-theme-felt');
+      try {
+        var m = function (q) { return window.matchMedia(q).matches; };
+        var legacy = localStorage.getItem('mo-theme');
+        if (legacy !== null) {
+          if ((legacy === 'dark' || legacy === 'light') && localStorage.getItem('mo-color-scheme') === null) localStorage.setItem('mo-color-scheme', legacy);
+          localStorage.removeItem('mo-theme');
+        }
+        var scheme = localStorage.getItem('mo-color-scheme') || 'system';
+        var contrast = localStorage.getItem('mo-contrast') || 'system';
+        var hc = contrast === 'high-contrast' || (contrast === 'system' && m('(prefers-contrast: more)'));
+        var glass = !hc && (contrast === 'glass' || (contrast === 'system' && !m('(prefers-reduced-transparency: reduce)')));
+        r.toggle('pf-v6-theme-dark', scheme === 'dark' || (scheme === 'system' && m('(prefers-color-scheme: dark)')));
+        r.toggle('pf-v6-theme-high-contrast', hc);
+        r.toggle('pf-v6-theme-glass', glass);
+      } catch (e) { /* storage or matchMedia blocked: app.js re-applies */ }
+    })();
   </script>
 </head>
 <body>

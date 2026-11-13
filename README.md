@@ -12,8 +12,8 @@ publishes. **Live:** https://lucferbux.github.io/Dashboard-Newsletter-Hub/ (GitH
 
 The sections below describe the platform showcase at the root.
 
-It is built with **PatternFly 6** — the same design system, Red Hat UI icons and page layout as the Red Hat OpenShift AI
-dashboard — with three interactive 2D visualizations: the isometric platform stack, a Module Federation simulator and
+It is built with **PatternFly 6** — the same design system, Red Hat UI icons, page layout and theme (Felt + Glass, with
+the console's appearance menu) as the Red Hat OpenShift AI dashboard from 3.7 — with three interactive 2D visualizations: the isometric platform stack, a Module Federation simulator and
 the distributions fan-out. There is **no build step**: plain HTML, CSS and ES modules.
 
 ## Run it locally
@@ -62,7 +62,7 @@ assets/                 favicon.
 ## Common changes
 
 After any change run `node tools/check.mjs` (validates data, icons, statuses, Jira keys and section wiring) and look at
-the page locally in light, dark and Felt.
+the page locally in light and dark, with Glass, Default and High contrast (the masthead appearance menu).
 
 
 - **Update content** (new release highlight, metric, module, milestone): edit the matching `js/data/*.js` file. Never
@@ -80,7 +80,7 @@ the page locally in light, dark and Felt.
 ## Design rules
 
 - **PatternFly first**: use `pf-v6-c-*` components through `js/components/ui.js`; add custom CSS only when PatternFly
-  has no component for it, with the `mo-` prefix and PatternFly tokens only. That keeps light, dark and Felt working.
+  has no component for it, with the `mo-` prefix and PatternFly tokens only. That keeps every theme working: Felt is always on, composed with light/dark and Glass/solid/high contrast.
 - **One accent**: PatternFly blue marks what matters (eyebrows, the stat bar, links, our layer, the active path).
   Status colours live only inside PatternFly labels. Never colour-code sections or cards; never add coloured card rims.
 - **Bento tiles are PatternFly secondary cards** (`card({ secondary: true })`): filled, no border. Icons sit in the
@@ -100,4 +100,4 @@ the page locally in light, dark and Felt.
 ## Upgrading PatternFly
 
 Bump the version in both `index.html` (two `<link>`s) and `tools/build-icons.mjs` (`VERSION`), run
-`node tools/build-icons.mjs`, and check the page in light, dark and Felt.
+`node tools/build-icons.mjs`, and check the page in light and dark, Glass and solid.

@@ -7,15 +7,26 @@ import { html, icon, button } from './components/ui.js';
 const $ = (s, r = document) => r.querySelector(s);
 
 /* ---------- Masthead ---------- */
-const THEMES = [
-  { id: 'light', label: 'Light', icon: 'light-mode' },
-  { id: 'dark', label: 'Dark', icon: 'dark-mode' },
-  { id: 'felt', label: 'Felt (3.7 preview)', icon: 'enhancement' },
-];
-function currentTheme() {
-  const h = document.documentElement.classList;
-  return h.contains('pf-v6-theme-felt') ? 'felt' : h.contains('pf-v6-theme-dark') ? 'dark' : 'light';
-}
+// Appearance, as in the RHOAI dashboard and the OpenShift console: Felt is always on, plus a colour
+// scheme and a contrast mode. index.html applies the same resolution before first paint.
+const SCHEMES = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
+const CONTRASTS = [['system', 'System'], ['default', 'Default'], ['high-contrast', 'High contrast'], ['glass', 'Glass']];
+const SCHEME_ICON = { system: 'auto-light-dark-mode', light: 'light-mode', dark: 'dark-mode' };
+const media = (q) => { try { return window.matchMedia(q); } catch { return null; } };
+const osDark = media('(prefers-color-scheme: dark)');
+const osMoreContrast = media('(prefers-contrast: more)');
+const osReduceTransparency = media('(prefers-reduced-transparency: reduce)');
+const stored = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+const appearance = { scheme: stored('mo-color-scheme') || 'system', contrast: stored('mo-contrast') || 'system' };
+const pickGroup = (name, title, options) => html`
+  <section class="pf-v6-c-menu__group">
+    <h1 class="pf-v6-c-menu__group-title" id="ap-${name}-title">${title}</h1>
+    <div class="pf-v6-c-menu__search"><div class="pf-v6-c-menu__search-input">
+      <div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-labelledby="ap-${name}-title">
+        ${options.map(([id, text]) => html`<div class="pf-v6-c-toggle-group__item"><button type="button" class="pf-v6-c-toggle-group__button" data-${name}="${id}"><span class="pf-v6-c-toggle-group__text">${text}</span></button></div>`)}
+      </div>
+    </div></div>
+  </section>`;
 $('#masthead').innerHTML = html`
   <div class="pf-v6-c-masthead__main">
     <span class="pf-v6-c-masthead__toggle">
@@ -30,27 +41,57 @@ $('#masthead').innerHTML = html`
   </div>
   <div class="pf-v6-c-masthead__content">
     <div class="pf-v6-c-toolbar pf-m-static"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section" style="justify-content:flex-end;gap:8px;width:100%">
-      <div class="pf-v6-c-toggle-group" role="group" aria-label="Theme" id="theme-group">
-        ${THEMES.map((t) => html`<div class="pf-v6-c-toggle-group__item"><button type="button" class="pf-v6-c-toggle-group__button" data-theme="${t.id}" aria-label="${t.label} theme" title="${t.label}"><span class="pf-v6-c-toggle-group__icon">${icon(t.icon)}</span></button></div>`)}
+      <div class="mo-appearance" id="appearance">
+        <button class="pf-v6-c-menu-toggle pf-m-plain" type="button" id="appearance-toggle" aria-haspopup="true" aria-expanded="false" title="Theme selection">
+          <span class="pf-v6-c-menu-toggle__icon" id="appearance-icon"></span>
+        </button>
+        <div class="pf-v6-c-menu mo-appearance__menu" id="appearance-menu" hidden>
+          <div class="pf-v6-c-menu__content">
+            ${pickGroup('scheme', 'Color scheme', SCHEMES)}
+            <hr class="pf-v6-c-divider">
+            ${pickGroup('contrast', 'Contrast mode', CONTRASTS)}
+          </div>
+        </div>
       </div>
       ${button('GitHub', { href: site.links.github, variant: 'plain', ic: 'github', external: true })}
     </div></div></div>
   </div>`;
 
-function paintTheme() {
-  const t = currentTheme();
-  document.querySelectorAll('#theme-group button').forEach((b) => { const on = b.dataset.theme === t; b.classList.toggle('pf-m-selected', on); b.setAttribute('aria-pressed', String(on)); });
+function applyAppearance() {
+  const { scheme, contrast } = appearance;
+  const root = document.documentElement.classList;
+  const highContrast = contrast === 'high-contrast' || (contrast === 'system' && !!osMoreContrast?.matches);
+  const glass = !highContrast && (contrast === 'glass' || (contrast === 'system' && !osReduceTransparency?.matches));
+  root.add('pf-v6-theme-felt');
+  root.toggle('pf-v6-theme-dark', scheme === 'dark' || (scheme === 'system' && !!osDark?.matches));
+  root.toggle('pf-v6-theme-high-contrast', highContrast);
+  root.toggle('pf-v6-theme-glass', glass);
+  $('#appearance-icon').innerHTML = icon(SCHEME_ICON[scheme] || SCHEME_ICON.system);
+  $('#appearance-toggle').setAttribute('aria-label', `Theme selection, current: ${scheme}`);
+  document.querySelectorAll('#appearance-menu [data-scheme], #appearance-menu [data-contrast]').forEach((b) => {
+    const on = (b.dataset.scheme ?? b.dataset.contrast) === (b.dataset.scheme ? scheme : contrast);
+    b.classList.toggle('pf-m-selected', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
 }
-$('#theme-group').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-theme]');
+function setMenuOpen(open) {
+  $('#appearance-menu').hidden = !open;
+  $('#appearance-toggle').setAttribute('aria-expanded', String(open));
+  $('#appearance-toggle').classList.toggle('pf-m-expanded', open);
+}
+$('#appearance-toggle').addEventListener('click', () => setMenuOpen($('#appearance-menu').hidden));
+$('#appearance-menu').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-scheme], button[data-contrast]');
   if (!b) return;
-  const t = b.dataset.theme;
-  document.documentElement.classList.toggle('pf-v6-theme-dark', t === 'dark');
-  document.documentElement.classList.toggle('pf-v6-theme-felt', t === 'felt');
-  try { localStorage.setItem('mo-theme', t); } catch { /* private mode */ }
-  paintTheme();
+  const [key, value] = b.dataset.scheme ? ['scheme', b.dataset.scheme] : ['contrast', b.dataset.contrast];
+  appearance[key] = value;
+  try { localStorage.setItem(key === 'scheme' ? 'mo-color-scheme' : 'mo-contrast', value); } catch { /* private mode */ }
+  applyAppearance();
 });
-paintTheme();
+document.addEventListener('click', (e) => { if (!e.target.closest('#appearance')) setMenuOpen(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#appearance-menu').hidden) { setMenuOpen(false); $('#appearance-toggle').focus(); } });
+[osDark, osMoreContrast, osReduceTransparency].forEach((q) => q?.addEventListener('change', applyAppearance));
+applyAppearance();
 
 /* ---------- Sidebar nav (grouped, with icons — like the RHOAI nav) ---------- */
 const groups = [...new Set(sections.map((s) => s.nav.group))];
