@@ -1,5 +1,21 @@
 export default [
   {
+    key: 'RHAISTRAT-2936',
+    title: 'PatternFly Felt + Glass',
+    status: 'in-progress',
+    release: '3.7',
+    area: 'frontend-platform',
+    description: 'The OpenShift console\'s new look across the AI dashboard: Felt tokens, Glass surfaces and the console\'s appearance menu, reaching every module through the shared shell, with PatternFly 6.7.',
+  },
+  {
+    key: 'RHAISTRAT-2430',
+    title: 'Community plugins',
+    status: 'in-progress',
+    release: '3.7',
+    area: 'modular-architecture',
+    description: 'Partner and community UI in the RHOAI dashboard without a fork: the operator contract is done; the admin experience follows.',
+  },
+  {
     key: 'RHAISTRAT-2252',
     title: 'Red Hat AI on any Kubernetes (xKS)',
     status: 'in-progress',
@@ -19,7 +35,7 @@ export default [
     status: 'delivered',
     release: '3.6',
     area: 'distributions',
-    description: 'Self-service endpoint access, API key management, and usage visibility for Models as a Service — shipped GA-ready in 3.6 with path-based routing, an observability dashboard, and governance views. It now serves as the AI Grid tenant UI.',
+    description: 'Self-service endpoint access, API key management, and usage visibility for Models as a Service — shipped as a Tech Preview in 3.6 with path-based routing, an observability dashboard, and governance views. It now serves as the AI Grid tenant UI.',
   },
   {
     key: 'RHOAIENG-79873',
@@ -32,14 +48,16 @@ export default [
   {
     key: 'RHOAIENG-83693',
     title: 'Core BFF Auth Simplification',
-    status: 'planned',
+    status: 'in-progress',
+    release: '3.7',
     area: 'core-bff',
     description: 'Simplify authentication using operator guarantees. First stage of the Core BFF promotion pipeline.',
   },
   {
     key: 'RHOAIENG-83694',
     title: 'Core BFF Route Audit &amp; Migration',
-    status: 'planned',
+    status: 'in-progress',
+    release: '3.7',
     area: 'core-bff',
     description: 'Audit Fastify routes and selectively migrate business logic to Go. Depends on auth simplification.',
   },
@@ -48,7 +66,7 @@ export default [
     title: 'Core BFF Promotion',
     status: 'planned',
     area: 'core-bff',
-    description: 'Promote Core BFF to primary backend and deprecate Fastify. Final stage of the pipeline.',
+    description: 'Promote Core BFF to the only backend and retire Fastify. Final stage of the pipeline, planned for 3.8.',
   },
   {
     key: 'RHOAIENG-83682',
@@ -61,7 +79,8 @@ export default [
   {
     key: 'RHOAIENG-85600',
     title: 'Dashboard CR Migration',
-    status: 'planned',
+    status: 'in-progress',
+    release: '3.7',
     area: 'operator',
     description: 'One config source: migrate from DSCI/DSC/OLM reads to the Dashboard CR and retire the old config resource — unlocking xKS portability.',
   },

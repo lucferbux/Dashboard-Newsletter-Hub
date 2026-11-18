@@ -14,7 +14,7 @@ export default {
     subtitle: 'Two teams own the foundation every dashboard team builds on. <strong>Pewter</strong> builds the architecture: the modular frontend, the Dashboard Operator, the Go Core BFF, distributions, manifests and onboarding. <strong>Monarch</strong> runs the engineering system: CI and E2E, release sign-off, agentic PR review, dependency and CVE automation and the monorepo toolchain.',
     ctas: [
       { label: 'Why a platform', href: '#why', variant: 'primary' },
-      { label: 'What lands in 3.6', href: '#releases', variant: 'secondary' },
+      { label: '3.6 and 3.7', href: '#releases', variant: 'secondary' },
       { label: 'View on GitHub', href: 'https://github.com/opendatahub-io/odh-dashboard', variant: 'secondary', icon: 'github' },
     ],
   },

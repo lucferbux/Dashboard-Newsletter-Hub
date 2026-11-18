@@ -79,15 +79,15 @@ export default [
   {
     id: 'stability-3-7',
     period: 'Coming in 3.7',
-    title: 'Stability',
-    badge: 'Next',
+    title: 'One look, any Kubernetes',
+    badge: 'In development',
     open: true,
-    summary: 'A stability release: xKS reaches Tech Preview, the operator gets more reliable, the Core BFF runs in production through xKS, and the UI moves to PatternFly 6.7.',
+    summary: 'One look, any Kubernetes, boring builds: the OpenShift console\'s Felt look, the dashboard beyond OpenShift, one backend and one config API, and an engineering system where problems stop at the pull request.',
     milestones: [
-      { date: 'Coming in 3.7', status: 'in-progress', title: 'xKS Tech Preview', tag: 'Red Hat AI on any Kubernetes', description: 'The first new distribution: model serving with llm-d, starting on Azure AKS with Entra ID.', jira: ['RHAISTRAT-2252'] },
-      { date: 'Coming in 3.7', status: 'planned', title: 'Operator reliability', description: 'Least privilege, working metrics, exact status and upgrade hygiene for the Dashboard Operator.', jira: ['RHOAIENG-98914'] },
-      { date: 'Coming in 3.7', status: 'in-progress', title: 'Core BFF in production through xKS', description: 'The Go Core BFF is the sole backend of the xKS distribution, its first production use.', jira: ['RHOAIENG-79874'] },
-      { date: 'Coming in 3.7', status: 'planned', title: 'PatternFly 6.7', description: 'The dashboard and its modules move to PatternFly 6.7.' },
+      { date: 'November 2026', status: 'in-progress', title: 'Felt + Glass, the OpenShift console\'s new look', tag: 'RHOAI 3.7 EA1', description: 'Felt is on at the dashboard host and shared shell, third-party UI follows it and 17 screens were checked; the appearance menu and PatternFly 6.7 are in review. This site moved to it first.', jira: ['RHAISTRAT-2936', 'RHOAIENG-102002'] },
+      { date: 'Coming in 3.7', status: 'in-progress', title: 'xKS: the dashboard on any Kubernetes', tag: 'Red Hat AI on any Kubernetes', description: 'Model deployment UI on Kubernetes beyond OpenShift, starting with AKS, with the Go Core BFF as its backend.', jira: ['RHAISTRAT-2252', 'RHOAIENG-79874'] },
+      { date: 'Coming in 3.7', status: 'in-progress', title: 'Operator reliability', description: 'Least privilege, exact status and real-cluster E2E for EA1; metrics, upgrade hygiene and high availability for GA.', jira: ['RHOAIENG-98914', 'RHOAIENG-103345'] },
+      { date: 'Coming in 3.7', status: 'in-progress', title: 'Boring builds', tag: 'Engineering system', description: 'Fullsend as the review path with recorded decisions, end-to-end tests gating every pull request, and API contract checks before merge.', jira: ['RHOAIENG-82121', 'RHOAIENG-48874', 'RHOAIENG-100662'] },
     ],
   },
 ];
