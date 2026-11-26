@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>RHOAI 3.7 preview: a review you can trust, tests that guard every change</title>
+</head>
+<body style="margin:0;padding:0;background-color:#e4e4e4;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#e4e4e4;">Four weeks into 3.7: the agent reviewer fails loudly, decisions get written down, API contract checks reach a second provider and nightly failures arrive already analysed.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e4e4e4" style="background-color:#e4e4e4;">
+<tr><td align="center" background="./felt-backdrop.png" style="padding:28px 8px 36px 8px;background-image:url('./felt-backdrop.png');background-size:100% auto;background-position:center top;background-repeat:no-repeat;">
+<center>
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<tr><td bgcolor="#f3f3f3" style="background-color:#f3f3f3;border:1px solid #ffffff;border-radius:24px;box-shadow:0 12px 36px rgba(0,0,0,0.08);">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:22px 32px 18px 32px;border-bottom:1px solid #dcdcdc;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td width="30" valign="middle" style="padding-right:10px;"><img src="./logo.png" width="22" height="22" alt="" style="display:block;border:0;outline:none;width:100%;max-width:22px;height:auto;"></td>
+  <td valign="middle" style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#151515;"><strong>Red Hat OpenShift AI</strong><span style="color:#707070;">&nbsp;&nbsp;Dashboard engineering system</span></td>
+  <td align="right" valign="middle" style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#707070;">RHOAI 3.7 preview</td>
+</tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:52px;">&nbsp;</td></tr><tr><td style="padding:0 40px;"><p style="margin:0 0 14px 0;text-align:center;"><span style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;line-height:18px;font-weight:600;color:#004d99;background:#e0f0ff;border-radius:999px;padding:2px 10px;">RHOAI 3.7 preview · Engineering system</span></p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:46px;line-height:54px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">A review you can trust. Tests that guard every change.</h2><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:16px 0 0 0;font-size:18px;line-height:28px;color:#4d4d4d;text-align:center;">Every dashboard team merges into one repository, and the engineering system decides how safely that code moves. Four weeks into 3.7, the agent reviewer got stricter and more honest, the decisions it checks against are now written down, and test failures reach the team that owns them already analysed.</p></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr><tr><td style="padding:0 32px;"><img src="./hero.png" width="576" alt="The RHOAI stack: OpenShift, the RHOAI platform, components, the Dashboard platform (highlighted, with modules on top) and the distributions built from it." style="display:block;border:0;outline:none;width:100%;max-width:576px;height:auto;"></td></tr><tr><td style="font-size:0;line-height:0;height:36px;">&nbsp;</td></tr><tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #dcdcdc;border-bottom:1px solid #dcdcdc;"><tr>
+    <td width="25%" valign="top" style="padding:22px 12px 20px 0px;">
+      <div style="width:24px;height:3px;line-height:3px;font-size:0;background:#ee0000;border-radius:2px;margin:0 0 14px 0;">&nbsp;</div>
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:34px;line-height:38px;font-weight:600;letter-spacing:-0.5px;color:#151515;">46</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:6px 0 0 0;font-size:13px;line-height:18px;color:#4d4d4d;">engineering-system changes so far</p>
+    </td><td width="25%" valign="top" style="padding:22px 12px 20px 16px;border-left:1px solid #dcdcdc;">
+      <div style="width:24px;height:3px;line-height:3px;font-size:0;background:#ee0000;border-radius:2px;margin:0 0 14px 0;">&nbsp;</div>
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:34px;line-height:38px;font-weight:600;letter-spacing:-0.5px;color:#151515;">19</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:6px 0 0 0;font-size:13px;line-height:18px;color:#4d4d4d;">review and guidance improvements</p>
+    </td><td width="25%" valign="top" style="padding:22px 12px 20px 16px;border-left:1px solid #dcdcdc;">
+      <div style="width:24px;height:3px;line-height:3px;font-size:0;background:#ee0000;border-radius:2px;margin:0 0 14px 0;">&nbsp;</div>
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:34px;line-height:38px;font-weight:600;letter-spacing:-0.5px;color:#151515;">10</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:6px 0 0 0;font-size:13px;line-height:18px;color:#4d4d4d;">end-to-end and release test changes</p>
+    </td><td width="25%" valign="top" style="padding:22px 12px 20px 16px;border-left:1px solid #dcdcdc;">
+      <div style="width:24px;height:3px;line-height:3px;font-size:0;background:#ee0000;border-radius:2px;margin:0 0 14px 0;">&nbsp;</div>
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:34px;line-height:38px;font-weight:600;letter-spacing:-0.5px;color:#151515;">5</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:6px 0 0 0;font-size:13px;line-height:18px;color:#4d4d4d;">security and dependency fixes</p>
+    </td></tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">Why it matters</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">Faster reviews, fewer surprises.</h2><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:12px auto 0 auto;font-size:16px;line-height:25px;color:#4d4d4d;text-align:center;">None of this ships in a product image. It shows up in how quickly a change gets a trustworthy review, and how rarely a release meets a problem for the first time.</p></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td width="33%" valign="top" style="padding:0 18px 0 0;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0 0 6px 0;font-size:17px;line-height:22px;font-weight:600;color:#151515;">Review keeps pace</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">A reviewer that fails loudly and checks recorded decisions lets senior engineers spend time on judgment, not first-pass review.</p>
+    </td><td width="33%" valign="top" style="padding:0 18px 0 0;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0 0 6px 0;font-size:17px;line-height:22px;font-weight:600;color:#151515;">Breaks stop at the PR</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Contract checks and smarter test selection catch API and UI regressions before merge, not at release sign-off.</p>
+    </td><td width="33%" valign="top" style="padding:0 0px 0 0;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0 0 6px 0;font-size:17px;line-height:22px;font-weight:600;color:#151515;">Less triage toil</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Nightly failures arrive analysed and routed to the owning team, so nobody chases several tools to read release health.</p>
+    </td></tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">How we review</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">An agent reviewer you can trust.</h2><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:12px auto 0 auto;font-size:16px;line-height:25px;color:#4d4d4d;text-align:center;">Since 3.6 an agent gives every pull request its first review on Fullsend. In 3.7 the work moved from "it runs" to "you can rely on what it says".</p></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:12px;"><tr>
+    <td bgcolor="#ffffff" valign="top" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;">
+      
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">A review that never passes by accident.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">A failed review pipeline no longer looks like a clean review, required CI results count as evidence, and the bar for blocking findings moved up so a person sees fewer, more important comments. A person still makes the final call.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-100828" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-100828</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-101889" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101889</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-102437" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-102437</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-101887" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101887</a></p>
+      <div style="height:20px;line-height:20px;font-size:0;">&nbsp;</div><img src="./review-flow.png" width="528" alt="A pull request goes to the agent reviewer on Fullsend, which checks CI evidence, recorded decisions and finding severity, and reports failures honestly; it posts one review and a person makes the final call." style="display:block;border:0;outline:none;width:100%;max-width:528px;height:auto;">
+    </td>
+  </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+    <td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-merge-nodes-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">One review voice.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">The older pre-review skills were retired in favour of Fullsend, and CodeRabbit stays for its findings without the noise on Fullsend reviews.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-96912" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-96912</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-97652" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-97652</a></p>
+      
+    </td><td width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td><td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-template-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Decisions, written down.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Architecture decision records now have a template, a writing skill, rules and a CI check, so the reviewer can check a change against what the team decided.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-100800" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-100800</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-100803" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-100803</a></p>
+      
+    </td>
+  </tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">How we test</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">Problems caught before merge.</h2><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:12px auto 0 auto;font-size:16px;line-height:25px;color:#4d4d4d;text-align:center;">The goal for 3.7 is that end-to-end tests guard every pull request. The groundwork for that landed first.</p></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:12px;"><tr>
+    <td bgcolor="#ffffff" valign="top" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;">
+      
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">The right tests for every change.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">New or changed end-to-end specs now always run, and test selection follows the code a change actually touches. That makes it practical for end-to-end tests to gate every pull request, the next step this release.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-101142" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101142</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-101143" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101143</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-48874" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-48874</a></p>
+      <div style="height:20px;line-height:20px;font-size:0;">&nbsp;</div><img src="./test-flow.png" width="528" alt="A change goes through contract checks, selected end-to-end tests and nightly analysis before release; problems are caught before merge." style="display:block;border:0;outline:none;width:100%;max-width:528px;height:auto;">
+    </td>
+  </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+    <td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-network-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Contract checks reach Model Registry.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Model Registry and its operator joined the API contract checks, and a guide and a skill let more API owners join without help.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-102087" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-102087</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-102088" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-102088</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-102731" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-102731</a></p>
+      
+    </td><td width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td><td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-insight-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Failures arrive analysed.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">A test analyzer now runs in the nightly end-to-end pipeline and posts its findings to the scrum team that owns the failing area.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-71238" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-71238</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-94417" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-94417</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-100652" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-100652</a></p>
+      
+    </td>
+  </tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">Quality</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">Releases without surprises.</h2></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:12px;"><tr>
+    <td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-migrate-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Disconnected upgrades, automated.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Upgrade checks for the dashboard and notebooks on disconnected clusters now run as automation instead of by hand.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-100653" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-100653</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-99742" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-99742</a></p>
+      
+    </td><td width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td><td bgcolor="#1f1f1f" valign="top" width="234" style="background:#1f1f1f;border:1px solid #383838;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      
+      
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#f9a8a8;text-align:left;">Caught by end-to-end tests</p>
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#ffffff;text-align:left;">A regression stopped before release.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#c7c7c7;text-align:left;">After a dependency upgrade, the tests caught the HTTPS proxy rejecting OpenShift service certificates. It was fixed before any customer saw it.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHAI-19455" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#a3a3a3;text-decoration:none;white-space:nowrap;">RHAI-19455</a></p>
+      
+    </td>
+  </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+    <td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-sync-alt-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Nightlies unblocked.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">A namespace-deletion deadlock and a catalog indexing bug that failed nightly runs were fixed.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-102856" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-102856</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHOAIENG-101793" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101793</a></p>
+      
+    </td><td width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td><td bgcolor="#ffffff" valign="top" width="234" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;width:234px;">
+      <img src="./chip-security-40.png" width="40" height="40" alt="" style="display:block;border:0;outline:none;width:100%;max-width:40px;height:auto;"><div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">Dependencies kept clean.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Dependencies and Go modules were updated for the 3.6 security audit, and version updates are moving to automation.</p>
+      
+      <p style="margin:12px 0 0 0;line-height:16px;"><a href="https://redhat.atlassian.net/browse/RHOAIENG-101158" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHOAIENG-101158</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHAI-15172" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHAI-15172</a><span style="color:#a3a3a3;">&nbsp;&nbsp;· </span><a href="https://redhat.atlassian.net/browse/RHAI-15108" style="font-family:'Red Hat Mono','RedHatMono',Menlo,Consolas,monospace;font-size:11px;color:#707070;text-decoration:none;white-space:nowrap;">RHAI-15108</a></p>
+      
+    </td>
+  </tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">What we enabled</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">Every team gets it for free.</h2></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:14px 0;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">Each team approves its own module</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Packages in the repository enforce their own owners, so a team approves changes to its module.</p>
+    </td></tr><tr><td style="padding:14px 0;border-top:1px solid #dcdcdc;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">Reviews that understand Jira</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">The agent reviewer looks up several tickets per change, across the new and the legacy Jira projects.</p>
+    </td></tr><tr><td style="padding:14px 0;border-top:1px solid #dcdcdc;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">Failures go to their owners</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Nightly analysis results reach each scrum team in its own thread.</p>
+    </td></tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 44px;"><p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:600;color:#a60000;text-align:center;">Coming in 3.7</p><h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:30px;line-height:35px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:center;">Next, before code freeze.</h2></td></tr><tr><td style="font-size:0;line-height:0;height:28px;">&nbsp;</td></tr>
+<tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:14px 0;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">End-to-end tests gating every pull request</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">The selection work above, switched on as a merge requirement.</p>
+    </td></tr><tr><td style="padding:14px 0;border-top:1px solid #dcdcdc;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">Test results every team can see</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Dashboard end-to-end results and failure analysis in one shared view.</p>
+    </td></tr><tr><td style="padding:14px 0;border-top:1px solid #dcdcdc;">
+      <p style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:16px;line-height:22px;font-weight:600;color:#151515;">Contract coverage gaps closed</p>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:3px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">Contract checks for the remaining APIs the dashboard consumes.</p>
+    </td></tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;height:64px;">&nbsp;</td></tr><tr><td style="padding:0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td bgcolor="#ffffff" valign="top" style="background:#ffffff;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.05);padding:26px 24px 24px 24px;">
+      
+      
+      
+      <h2 style="font-family:'Red Hat Display','RedHatDisplay',Helvetica,Arial,sans-serif;margin:0;font-size:22px;line-height:26px;font-weight:600;letter-spacing:-0.2px;color:#151515;text-align:left;">See the whole platform.</h2>
+      <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:8px 0 0 0;font-size:14px;line-height:22px;color:#4d4d4d;text-align:left;">The architecture, every module, every release and how the engineering system works, in one place.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0 0;border-collapse:separate;"><tr><td bgcolor="#0066cc" style="background:#0066cc;border-radius:999px;padding:9px 20px;">
+    <a href="https://lucferbux.github.io/Dashboard-Newsletter-Hub/" style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;white-space:nowrap;">Open the Dashboard Platform showcase&nbsp;&rsaquo;</a></td></tr></table>
+      
+      
+    </td></tr></table></td></tr><tr><td style="font-size:0;line-height:0;height:40px;">&nbsp;</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:24px 32px 8px 32px;">
+    <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0 0 10px 0;font-size:12px;line-height:18px;"><a href="https://lucferbux.github.io/Dashboard-Newsletter-Hub/" style="color:#4d4d4d;text-decoration:none;">Showcase</a><span style="color:#a3a3a3;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://github.com/opendatahub-io/odh-dashboard" style="color:#4d4d4d;text-decoration:none;">odh-dashboard</a></p>
+    <p style="font-family:'Red Hat Text','RedHatText',Helvetica,Arial,sans-serif;margin:0;font-size:12px;line-height:18px;color:#707070;">Dashboard Platform · Red Hat OpenShift AI · 3.7 preview, Jira as of 18 Nov 2026</p>
+  </td></tr>
+</table>
+</center>
+</td></tr></table>
+</body>
+</html>
